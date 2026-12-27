@@ -39,14 +39,14 @@ in a coherent set of opinionated good practices
 **The developer focuses on**
 
 - Describing the features
-- Deciding on what the agent proposes
+- Deciding on the proposals
 - Reviewing the most important code
-- Trying the product
+- Testing the product
 
 </div>
 </div>
 
-The agent develops the code, but **the process is recorded in the repository**, so that it can be followed.
+The agent develops the code, but **the process is recorded in the repository**.
 
 ---
 
@@ -88,7 +88,7 @@ Several developers, each one with their agent. It is not covered yet.
 | | The developer | The agent |
 |---|---|---|
 | What to build | Says what is needed, and **decides** | Asks, and gives options |
-| Code, tests, documentation | Reviews and tries the result | Writes them |
+| Code, tests, documentation | Reviews and tests the result | Writes them |
 | Pull requests | Reads the ones they want | Merge if the checks pass |
 | A new version | **Says yes** | Rehearses it |
 | Accounts and credentials | **Creates them** | Says which steps |
