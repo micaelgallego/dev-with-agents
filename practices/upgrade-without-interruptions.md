@@ -30,11 +30,12 @@ version say it.
 | Our measure | Without an answer |
 |---|---|
 | Before | From 81 to 101 seconds |
-| After, when the entry changes | From 1 to 2 seconds |
-| After, when it does not | 0 failed requests, asking each part twice a second |
+| After, when the entry changes | About 2 seconds, once, in all the parts at the same time |
+| After, when it does not | 0 failed requests of some 9,000 |
 
-Twice a second can miss a lost request (step 6), so the last row says that there was no long interruption, and not that nothing
-is ever lost.
+The last two rows are of queve-nano, asking each part 20 times a second, and the model 4 times, with a new connection for each
+request. It is one run, in a machine without other use. In the last row, two services were replaced. Signing in, writing in the
+chat and connections that are reused were not measured.
 
 ## Options
 
@@ -61,7 +62,8 @@ much more to maintain.
 4. **A change in the database has to work with the previous version**, which goes on for some minutes: add, and do not remove.
 5. Replace the entry alone, at the end.
 6. Test it with people: during the upgrade, ask each part many times a second, and keep a long answer
-   open. Twice a second is too little: in a test, it found nothing where 20 found a lost request in each upgrade.
+   open. Twice a second is too little: in a small test service, it found nothing where 20 found a lost request in
+   each upgrade. The fault was of the service, that closed badly (step 3), and not of the replacement.
 
 7. If the new one does not start, show its last logs before removing it, and put back the files of the previous version. If not,
    the next start tries the broken one again. The template does it; queve-nano, not yet.

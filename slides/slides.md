@@ -150,8 +150,8 @@ The new container starts next to the old one. If it does not work, the old one g
 | On one machine | Without an answer |
 |---|---|
 | Before | 81 to 101 seconds |
-| When the entry changes | 1 to 2 seconds |
-| When it does not | 0 failed requests, asking twice a second |
+| When the entry changes | About 2 seconds |
+| When it does not | 0 failed requests of some 9,000 |
 
 And always a copy first, with a restore that is tested.
 
