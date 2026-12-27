@@ -2,4 +2,5 @@
 
 ## Unreleased: 0.1.0
 
-- `bot-account`: first version.
+- The first 22 practices.
+- `sdlc-handbook.yaml`: what a project uses, with its options.

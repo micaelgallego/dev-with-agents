@@ -27,7 +27,7 @@ not-used:
 | `different` | What is not done as the handbook says, and why |
 | `not-used` | What was considered and discarded, and why. So nobody has to think about it again |
 
-The identifiers and the options are at the top of each practice.
+The identifiers and the options are at the top of each practice. A practice can need others: they are in `requires`.
 
 ## Go to a newer version
 

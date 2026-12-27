@@ -1,0 +1,65 @@
+---
+id: maintenance-branch
+since: 0.1.0
+experience: designed
+options:
+  supported: [last, several]
+requires: [releases, checks-instead-of-review]
+related: [dependency-lanes]
+ask:
+  - How many versions have to receive corrections at the same time?
+creates: [.github/workflows/patches.yml]
+---
+
+# Patches of a version while the next one is developed
+
+> [!NOTE]
+> Designed and set up, but no patch has been published with it yet.
+
+## The problem
+
+With only one branch, a correction waits for the features that are already in it. And publishing them all needs a decision
+that nobody wants to take in a hurry.
+
+## What to do
+
+| Branch | What it receives | What it publishes | Who decides |
+|---|---|---|---|
+| `main` | Everything | `0.8.0` | The person |
+| `0.7.x` | Corrections, and patch versions of the dependencies | `0.7.1`, `0.7.2`... | Nobody: once a week, if its checks pass |
+
+`0.7.x` is created by itself when `0.7.0` is published, and ends when `0.8.0` is.
+
+An upgrade has to work from **any** version with the same second number, or the previous one. With frequent patches, nobody is
+going to go through all of them.
+
+## Options
+
+**`supported`**: `last` (recommended), only one branch; or `several`, if there are contracts that ask for it. Then `latest` and
+the notes need more care, because a patch of an old version is newer than the last one.
+
+## How
+
+1. Start the CI and the publication also in the branches `[0-9]+.[0-9]+.x`.
+2. When a version that ends in `.0` is published, create its branch.
+3. 👤 Extend the rules of the default branch to `*.x`, and mark that the checks are not required **on creation**: the branch is
+   born when they are still running.
+4. A weekly workflow approves and merges the pull request of the version of that branch. It needs the token of the
+   [bot](bot-account.md): what the one of GitHub Actions merges does not start other workflows.
+5. A correction is made first in `main`, and is taken to the branch with `git cherry-pick -x`.
+6. The upgrade test starts from the oldest version that is supported, and from the last one.
+
+## How to check it
+
+- [ ] In `0.7.x`, a direct push is rejected.
+- [ ] The weekly workflow says "nothing to publish" when there is nothing.
+
+## When not to use it
+
+If you are the only one who deploys it: deploy the default branch.
+
+## What we learned
+
+- **The patches also have to enter in the default branch.** If not, the next version would have older dependencies than the
+  last patch.
+- **The rule that protects the branch can also prevent its creation.** We saw it reading the rules, before it happened.

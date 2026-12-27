@@ -1,10 +1,16 @@
 ---
 id: bot-account
 since: 0.1.0
+experience: used
 options:
   token: [fine-grained, classic, app]
   merge: [automatic, manual]
+requires: []
 related: [checks-instead-of-review, unattended-review]
+ask:
+  - Does the repository belong to an organization, or to a person?
+  - Who is responsible for what the bot does?
+creates: []
 ---
 
 # An account for the agent
@@ -36,7 +42,7 @@ So the rules that the person sets are real limits: the agent works inside them a
 
 | Value | When |
 |---|---|
-| **`automatic`** (recommended with [`checks-instead-of-review`](README.md)) | The bot merges when the required checks pass |
+| **`automatic`** (recommended with [`checks-instead-of-review`](checks-instead-of-review.md)) | The bot merges when the required checks pass |
 | `manual` | There are few tests, or a mistake is expensive. A person approves each pull request |
 
 ## How
