@@ -1,5 +1,6 @@
 ---
 id: issue-to-merge
+number: "2.1"
 since: 0.1.0
 experience: used
 options:
@@ -12,7 +13,7 @@ ask:
 creates: [CONTRIBUTING.md, .github/pull_request_template.md, .github/ISSUE_TEMPLATE/, scripts/check_pr_title.py]
 ---
 
-# From the issue to the merge
+# 2.1 From the issue to the merge
 
 ## The problem
 

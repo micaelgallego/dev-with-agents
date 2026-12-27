@@ -1,5 +1,6 @@
 ---
 id: specifications
+number: "2.4"
 since: 0.1.0
 experience: used
 options:
@@ -13,7 +14,7 @@ ask:
 creates: [openspec/config.yaml, docs/development/requirements.md]
 ---
 
-# Specify before coding
+# 2.4 Specify before coding
 
 ## The problem
 

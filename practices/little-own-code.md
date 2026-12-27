@@ -1,5 +1,6 @@
 ---
 id: little-own-code
+number: "2.5"
 since: 0.1.0
 experience: used
 options:
@@ -11,7 +12,7 @@ ask:
 creates: [docs/development/own-code.md, docs/development/own-code.json, scripts/check_own_code.py]
 ---
 
-# As little own code as possible
+# 2.5 As little own code as possible
 
 ## The problem
 
@@ -50,7 +51,8 @@ Look first for a component that already does it, and configure it. Write code on
 
 ## When not to use it
 
-When the code is the product. The record is for the glue around it.
+It depends a lot on the project. Less code can also mean fewer features: if what makes the project useful has to be written, write
+it. When the code is the product, the record is only for the glue around it.
 
 ## What we learned
 

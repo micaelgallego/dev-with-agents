@@ -1,5 +1,6 @@
 ---
 id: unattended-review
+number: "5.3"
 since: 0.1.0
 experience: started
 options:
@@ -13,7 +14,7 @@ ask:
 creates: [.github/workflows/review.yml, .github/dependency-review.md]
 ---
 
-# An agent when nobody has a session open
+# 5.3 An agent when nobody has a session open
 
 ## The problem
 

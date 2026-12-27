@@ -1,5 +1,6 @@
 ---
 id: decision-log
+number: "1.3"
 since: 0.1.0
 experience: used
 options:
@@ -11,7 +12,7 @@ ask:
 creates: [docs/development/decisions.md]
 ---
 
-# A log of decisions
+# 1.3 A log of decisions
 
 ## The problem
 

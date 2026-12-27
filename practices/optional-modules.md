@@ -1,5 +1,6 @@
 ---
 id: optional-modules
+number: "3.6"
 since: 0.1.0
 experience: used
 options:
@@ -12,7 +13,7 @@ ask:
 creates: [profiles in the Compose file]
 ---
 
-# Parts that can be left out
+# 3.6 Parts that can be left out
 
 ## The problem
 

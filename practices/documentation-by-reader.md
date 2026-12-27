@@ -1,5 +1,6 @@
 ---
 id: documentation-by-reader
+number: "2.6"
 since: 0.1.0
 experience: used
 options:
@@ -12,7 +13,7 @@ ask:
 creates: [README.md, docs/product/, docs/development/, scripts/check_docs.py]
 ---
 
-# A guide for each reader
+# 2.6 A guide for each reader
 
 ## The problem
 

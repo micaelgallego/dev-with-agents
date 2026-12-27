@@ -1,5 +1,6 @@
 ---
 id: configuration
+number: "3.3"
 since: 0.1.0
 experience: used
 options:
@@ -12,7 +13,7 @@ ask:
 creates: [config.py, .env]
 ---
 
-# Options for people, and secrets that are generated
+# 3.3 Options for people, and secrets that are generated
 
 ## The problem
 

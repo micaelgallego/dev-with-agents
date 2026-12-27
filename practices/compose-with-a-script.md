@@ -1,5 +1,6 @@
 ---
 id: compose-with-a-script
+number: "3.1"
 since: 0.1.0
 experience: used
 options:
@@ -12,7 +13,7 @@ ask:
 creates: [the script with the name of the product, compose.release.yaml]
 ---
 
-# Docker Compose, with one script
+# 3.1 Docker Compose, with one script
 
 ## The problem
 

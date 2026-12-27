@@ -1,5 +1,6 @@
 ---
 id: checks-instead-of-review
+number: "2.2"
 since: 0.1.0
 experience: used
 options:
@@ -12,7 +13,7 @@ ask:
 creates: [.github/workflows/ci.yml, tests/]
 ---
 
-# Checks in place of a review
+# 2.2 Checks in place of a review
 
 ## The problem
 

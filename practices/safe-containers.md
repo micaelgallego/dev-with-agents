@@ -1,5 +1,6 @@
 ---
 id: safe-containers
+number: "3.2"
 since: 0.1.0
 experience: used
 options:
@@ -12,7 +13,7 @@ ask:
 creates: [tests of the Compose file]
 ---
 
-# Containers that can do little
+# 3.2 Containers that can do little
 
 ## The problem
 

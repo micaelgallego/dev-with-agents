@@ -8,15 +8,17 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).parents[1]
-FIELDS = ["id", "since", "experience", "options", "requires", "related", "ask", "creates"]
+FIELDS = ["id", "number", "since", "experience", "options", "requires", "related", "ask", "creates"]
 PARTS = ["The problem", "What to do", "How to check it", "When not to use it", "What we learned"]
 
 
 def main() -> int:
     problems = []
     index = (ROOT / "practices/README.md").read_text(encoding="utf-8")
-    order = re.findall(r"^\| \[`([a-z-]+)`\]\(\1\.md\) \|.*\| (\w+) \|$", index, re.MULTILINE)
-    names = [name for name, _ in order]
+    order = re.findall(r"^\| (\d\.\d+) \| \[`([a-z-]+)`\]\(\2\.md\) \|.*\| (\w+) \|$", index, re.MULTILINE)
+    names = [name for _, name, _ in order]
+    if len({number for number, _, _ in order}) != len(order):
+        problems.append("index: a number is repeated")
     practices = {}
     for path in sorted((ROOT / "practices").glob("*.md")):
         if path.name == "README.md":
@@ -28,6 +30,8 @@ def main() -> int:
             continue
         if data["id"] != path.stem:
             problems.append(f"{path.stem}: its identifier is {data['id']}")
+        if f"\n# {data['number']} " not in text:
+            problems.append(f"{path.stem}: its title does not start with its number, {data['number']}")
         problems += [f"{path.stem}: without '{part}'" for part in PARTS if f"\n## {part}\n" not in text]
         for option, values in data["options"].items():
             for name in [option, *values]:
@@ -35,8 +39,10 @@ def main() -> int:
                     problems.append(f"{path.stem}: it does not explain the option {name}")
     if sorted(names) != sorted(practices):
         problems.append(f"index: different practices: {set(names) ^ set(practices)}")
-    for name, experience in order:
+    for number, name, experience in order:
         data = practices.get(name, {})
+        if data.get("number") != number:
+            problems.append(f"index: the number of {name} is not {number}")
         if data.get("experience") != experience.lower():
             problems.append(f"index: the experience of {name} is not {experience}")
         for other in data.get("requires", []):
