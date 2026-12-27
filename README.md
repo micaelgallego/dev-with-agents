@@ -6,13 +6,13 @@ Each practice comes from a real project, where it was used and where it failed. 
 [queve-nano](https://github.com/queve-ai/queve-nano), a platform of some 25 services deployed with Docker Compose.
 
 > [!NOTE]
-> The first version is being written. The [index](practices/README.md) says what is ready.
+> The first version is being written: the practices are here, and the templates and the skill are not yet.
 
 ## What there is
 
 | | For whom | State |
 |---|---|---|
-| [Practices](practices/README.md) | People, and agents. Each one says which problem it solves, how, with which options, and when not to use it | Started |
+| [Practices](practices/README.md) | People, and agents. Each one says which problem it solves, how, with which options, and when not to use it | Ready |
 | Templates | A new project: the files of each practice, ready to adapt | Planned |
 | Skill | Claude Code: it asks about your project, chooses the practices with you and applies them | Planned |
 
