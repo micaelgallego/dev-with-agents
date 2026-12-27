@@ -1,6 +1,6 @@
 ---
 id: little-own-code
-number: "2.5"
+number: "2.6"
 since: 0.1.0
 experience: used
 options:
@@ -12,7 +12,7 @@ ask:
 creates: [docs/development/own-code.md, docs/development/own-code.json, scripts/check_own_code.py]
 ---
 
-# 2.5 As little own code as possible
+# 2.6 As little own code as possible
 
 ## The problem
 

@@ -1,6 +1,6 @@
 ---
 id: public-and-private
-number: "2.3"
+number: "2.4"
 since: 0.1.0
 experience: used
 options:
@@ -13,7 +13,7 @@ ask:
 creates: [scripts/check_content.py, .pre-commit-config.yaml]
 ---
 
-# 2.3 What cannot reach a public repository
+# 2.4 What cannot reach a public repository
 
 ## The problem
 

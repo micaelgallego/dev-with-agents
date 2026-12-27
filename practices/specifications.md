@@ -1,20 +1,20 @@
 ---
 id: specifications
-number: "2.4"
+number: "2.2"
 since: 0.1.0
 experience: used
 options:
   tool: [openspec, markdown]
   scope: [behaviour, everything]
-requires: [issue-to-merge, checks-instead-of-review]
-related: [decision-log]
+requires: [issue-to-merge]
+related: [checks-instead-of-review, decision-log]
 ask:
   - Where are the requirements now, and who decides them?
   - Does the project already exist? Only what changes is specified, and not everything that there is
 creates: [openspec/config.yaml, docs/development/requirements.md]
 ---
 
-# 2.4 Specify before coding
+# 2.2 Specify before coding
 
 ## The problem
 
@@ -64,7 +64,7 @@ hand, if you do not want another tool.
    openspec validate --all --strict       # again: a new capability needs a Purpose, that you write now
    ```
 
-5. In the CI, `openspec validate --all --strict`, and a check that rejects code without its archived change. The types of
+5. In the [CI](checks-instead-of-review.md), which is the next practice, `openspec validate --all --strict`, and a check that rejects code without its archived change. The types of
    [title](issue-to-merge.md) that do not need it are in the check: `chore`, `ci`, `docs`, `revert`, `test`, and the new versions
    of the dependencies. A `revert` needs no new change, but it has to take back the specification together with the code:
    `git revert` of the whole commit does it.

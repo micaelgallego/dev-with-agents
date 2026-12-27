@@ -12,7 +12,7 @@ With coding agents, most of the ceremony of software development is no longer ne
 between people, hold a meeting to say how it is going, or wait days for a review. One person says what they want, and has it
 working the same day.
 
-But something has to take its place. How do you know that it works, if nobody has read the code? Who published that version?
+But something has to take its place. How do you know that it works, if nobody has read each line? Who published that version?
 How is it upgraded without losing data? Why was it done so? Each project that starts without an answer discovers it again,
 usually after a failure.
 

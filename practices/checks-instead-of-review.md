@@ -1,6 +1,6 @@
 ---
 id: checks-instead-of-review
-number: "2.2"
+number: "2.3"
 since: 0.1.0
 experience: used
 options:
@@ -13,12 +13,12 @@ ask:
 creates: [.github/workflows/ci.yml, tests/]
 ---
 
-# 2.2 Checks in place of a review
+# 2.3 Checks in place of a review
 
 ## The problem
 
-If the agent merges its own work, nobody reads each line. That is only reasonable if something else says no, and if the agent
-cannot remove it.
+The developer reviews what matters, and not each line: an agent writes more than a person can read. That is only reasonable if
+something else says no, and if the agent cannot remove it.
 
 ## What to do
 

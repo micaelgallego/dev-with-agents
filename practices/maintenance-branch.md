@@ -1,6 +1,6 @@
 ---
 id: maintenance-branch
-number: "5.2"
+number: "5.3"
 since: 0.1.0
 experience: designed
 options:
@@ -12,7 +12,7 @@ ask:
 creates: [.github/workflows/patches.yml]
 ---
 
-# 5.2 Patches of a version while the next one is developed
+# 5.3 Patches of a version while the next one is developed
 
 > [!NOTE]
 > Designed and set up, but no patch has been published with it yet.

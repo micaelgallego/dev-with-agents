@@ -21,19 +21,19 @@ a new one goes at the end of its group. In the files, use the identifier.
 | | Practice | What it is | Experience |
 |---|---|---|---|
 | 2.1 | [`issue-to-merge`](issue-to-merge.md) | From the issue to the merge: branches, titles, one commit for each change | Used |
-| 2.2 | [`checks-instead-of-review`](checks-instead-of-review.md) | What replaces the review of a person | Used |
-| 2.3 | [`public-and-private`](public-and-private.md) | What can never reach a public repository, and how it is stopped | Used |
-| 2.4 | [`specifications`](specifications.md) | Each change in behaviour is described before the code, with OpenSpec | Used |
-| 2.5 | [`little-own-code`](little-own-code.md) | How many lines each feature costs, and what would be lost without it | Used |
-| 2.6 | [`documentation-by-reader`](documentation-by-reader.md) | A guide for each kind of reader, and the one of each version | Used |
+| 2.2 | [`specifications`](specifications.md) | Each change in behaviour is described before the code, with OpenSpec | Used |
+| 2.3 | [`checks-instead-of-review`](checks-instead-of-review.md) | What replaces the review of a person | Used |
+| 2.4 | [`public-and-private`](public-and-private.md) | What can never reach a public repository, and how it is stopped | Used |
+| 2.5 | [`documentation-by-reader`](documentation-by-reader.md) | A guide for each kind of reader, and the one of each version | Used |
+| 2.6 | [`little-own-code`](little-own-code.md) | How many lines each feature costs, and what would be lost without it | Used |
 
 ## 3. Deploy
 
 | | Practice | What it is | Experience |
 |---|---|---|---|
 | 3.1 | [`compose-with-a-script`](compose-with-a-script.md) | Docker Compose, and one script that installs, operates and upgrades it | Used |
-| 3.2 | [`safe-containers`](safe-containers.md) | Images fixed by digest, without privileges, and nothing listening by accident | Used |
-| 3.3 | [`configuration`](configuration.md) | Options for people, generated secrets, and checks before anything changes | Used |
+| 3.2 | [`configuration`](configuration.md) | Options for people, generated secrets, and checks before anything changes | Used |
+| 3.3 | [`safe-containers`](safe-containers.md) | Images fixed by digest, without privileges, and nothing listening by accident | Used |
 | 3.4 | [`development-and-release`](development-and-release.md) | A Compose file to develop and another one to publish, that cannot drift apart | Used |
 | 3.5 | [`trial-and-production`](trial-and-production.md) | A trial with examples in minutes, and a production deployment | Started |
 | 3.6 | [`optional-modules`](optional-modules.md) | Parts that can be left out | Used |
@@ -52,8 +52,8 @@ a new one goes at the end of its group. In the files, use the identifier.
 | | Practice | What it is | Experience |
 |---|---|---|---|
 | 5.1 | [`dependency-lanes`](dependency-lanes.md) | New versions of the dependencies: what merges itself, what the agent reviews and what a person decides | Started |
-| 5.2 | [`maintenance-branch`](maintenance-branch.md) | The patches of a version while the next one is developed | Designed |
-| 5.3 | [`unattended-review`](unattended-review.md) | An agent in the CI for when no session is open, with limits and its known risks | Started |
+| 5.2 | [`unattended-review`](unattended-review.md) | An agent in the CI for when no session is open, with limits and its known risks | Started |
+| 5.3 | [`maintenance-branch`](maintenance-branch.md) | The patches of a version while the next one is developed | Designed |
 
 ## How a practice is written
 

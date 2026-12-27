@@ -83,10 +83,10 @@ What to build comes out of a **conversation**. Its result is written in the repo
 | Group | Practices |
 |---|---|
 | **1. Begin** | Bot account, session of the agent, log of decisions |
-| **2. Develop** | Issues, checks, private data, specifications, own code, guides |
-| **3. Deploy** | Docker Compose, containers, configuration, development and release, trial and production, optional modules |
+| **2. Develop** | Issues, specifications, checks, private data, guides, own code |
+| **3. Deploy** | Docker Compose, configuration, containers, development and release, trial and production, optional modules |
 | **4. Publish and operate** | Releases, backups, upgrades, alerts and logs |
-| **5. Maintain** | Dependencies, patches of a version, review with no session open |
+| **5. Maintain** | Dependencies, review with no session open, patches of a version |
 
 Each practice has its number, such as <span class="n">2.1</span>
 
@@ -100,7 +100,16 @@ Each practice has its number, such as <span class="n">2.1</span>
 
 ---
 
-# Everything is written down <span class="n">1.3</span> <span class="n">2.4</span>
+# A session of the agent, with written rules <span class="n">1.2</span>
+
+- **Its own machine**, without data or credentials of production: it can start the whole system, and break it
+- **The rules are in the repository**, in `AGENTS.md`: a session can disappear, and the next one starts from what is written
+- **It does not wait**: the developer approves a group of features, and the agent goes on
+- **It always asks** before publishing something new, deleting data, spending money or changing who has access
+
+---
+
+# Everything is written down <span class="n">1.3</span>
 
 The conversation is lost. What stays has to explain the result, **and how it was reached**.
 
@@ -153,7 +162,7 @@ One issue, one specification with its **design**, and one pull request.
 
 ---
 
-# Specify before coding <span class="n">2.4</span>
+# Specify before coding <span class="n">2.2</span>
 
 An agent does what it has understood, very fast. A misunderstanding is not seen in the code: it is correct.
 
@@ -165,7 +174,7 @@ An agent does what it has understood, very fast. A misunderstanding is not seen 
 
 ---
 
-# Checks that do not depend on a review <span class="n">2.2</span>
+# Checks that do not depend on a review <span class="n">2.3</span>
 
 The developer reviews what matters, and not each line. Something else has to say no, and the agent cannot remove it.
 
@@ -177,7 +186,32 @@ The developer reviews what matters, and not each line. Something else has to say
 
 ---
 
-# Optional: as little own code as possible <span class="n">2.5</span>
+# Private data, and a guide for each reader <span class="n">2.4</span> <span class="n">2.5</span>
+
+<div class="grid grid-cols-2 gap-6 mt-4 text-xl leading-snug">
+<div class="border rounded p-4">
+
+**What is private does not reach the public repository**
+
+- Names, machines and deployments, in another one
+- A check with a private list of terms, before each commit and in the CI
+- Another one, for secrets
+
+</div>
+<div class="border rounded p-4">
+
+**A guide for each reader**
+
+- Who uses it, who administers it and who develops it
+- It changes in the same pull request as the code
+- The README links to the one of the last version
+
+</div>
+</div>
+
+---
+
+# Optional: as little own code as possible <span class="n">2.6</span>
 
 An agent writes code almost for free. Maintaining it is not free.
 
@@ -190,7 +224,7 @@ An agent writes code almost for free. Maintaining it is not free.
 
 ---
 
-# One script to install and operate it <span class="n">3.1</span> <span class="n">3.3</span>
+# One script to install and operate it <span class="n">3.1</span> <span class="n">3.2</span>
 
 Under the hood, everything is **Docker Compose**. A script joins its commands with the checks and the copies. In an example project, `shop`:
 
@@ -206,6 +240,36 @@ Under the hood, everything is **Docker Compose**. A script joins its commands wi
 
 ---
 
+# Containers that can do little <span class="n">3.3</span>
+
+- **Always the same image**, fixed by its digest, and not `latest`
+- **Without privileges**, and without the socket of Docker
+- **Only the entry listens outside**. The rest, only in the machine itself
+- **A test looks at the Compose file**, and fails if something of this is missing
+
+---
+
+# One project, several ways to deploy it <span class="n">3.4</span> <span class="n">3.5</span> <span class="n">3.6</span>
+
+| To choose | How |
+|---|---|
+| **Develop or publish** | Two Compose files. A test checks that they have the same services and versions |
+| **Trial or production** | A trial has example data, takes minutes and only listens in the machine. It never becomes production |
+| **All, or only a part** | Each optional part is one option. Leaving it out does not delete its data |
+
+---
+
+# Releases <span class="n">4.1</span>
+
+- Each merge publishes a development image
+- A pull request is always open with the next version and its notes
+- The title of each pull request gives the number: `feat`, `fix`
+- The agent rehearses the version, and **the developer says yes**
+
+> What failed: a version every few hours. It tired the developer, who had to approve them.
+
+---
+
 # Upgrade without stopping the service <span class="n">4.2</span> <span class="n">4.3</span>
 
 A new version is installed while people use the service: without an interruption, or with the shortest one.
@@ -218,18 +282,16 @@ A new version is installed while people use the service: without an interruption
 
 ---
 
-# Releases <span class="n">4.1</span> <span class="n">5.2</span>
+# Know that it fails before people say it <span class="n">4.4</span>
 
-- Each merge publishes a development image
-- A pull request is always open with the next version and its notes
-- **Something new** (`0.8.0`): the developer says yes, after a rehearsal
-- **Only corrections** (`0.7.1`): by itself, once a week, from its own branch
-
-> What failed: a version every few hours. It tired the developer, who had to approve them.
+- **Few alerts, about what people notice**: a service that does not answer, the disk, the certificate, many errors
+- **Another message** when it is solved
+- **It asks from outside**, as a person would do
+- **The logs have a limit**, so that they do not fill the disk
 
 ---
 
-# Automatic dependency updates <span class="n">5.1</span> <span class="n">5.3</span>
+# Automatic dependency updates <span class="n">5.1</span> <span class="n">5.2</span>
 
 Each new version goes in one of three lanes:
 
@@ -245,7 +307,7 @@ With no session open, an agent with a small model does it at night.
 
 ---
 
-# Automatic dependency updates: the risks <span class="n">5.1</span> <span class="n">5.3</span>
+# Automatic dependency updates: the risks <span class="n">5.1</span> <span class="n">5.2</span>
 
 Written down and accepted, not discovered:
 
@@ -256,6 +318,17 @@ Written down and accepted, not discovered:
 <br>
 
 As experience grows, some limits are relaxed. Each one is a decision, with its date.
+
+---
+
+# Patches of the published version <span class="n">5.3</span>
+
+| Branch | What it receives | What it publishes |
+|---|---|---|
+| `main` | Everything | `0.8.0`, when the developer says yes |
+| `0.7.x` | Corrections, and patches of the dependencies | `0.7.1`, by itself, once a week, if the checks pass |
+
+A correction does not wait for the new features, and nobody has to decide in a hurry.
 
 ---
 

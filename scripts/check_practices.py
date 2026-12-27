@@ -51,6 +51,11 @@ def main() -> int:
         for other in data.get("related", []):
             if other not in practices:
                 problems.append(f"{name}: it is related with {other}, that does not exist")
+    titles = re.findall(r"^# .*$", (ROOT / "slides/slides.md").read_text(encoding="utf-8"), re.MULTILINE)
+    shown = [number for title in titles for number in re.findall(r'class="n">([\d.]+)<', title)]
+    # Several slides can speak of the same practices, so only the first time counts.
+    if list(dict.fromkeys(shown)) != [number for number, _, _ in order]:
+        problems.append(f"slides: the practices are not all there, or not in order: {list(dict.fromkeys(shown))}")
     print("\n".join(problems) or f"{len(practices)} practices.")
     return 1 if problems else 0
 
