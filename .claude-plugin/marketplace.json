@@ -1,0 +1,11 @@
+{
+  "name": "sdlc-handbook",
+  "owner": { "name": "Micael Gallego" },
+  "plugins": [
+    {
+      "name": "sdlc-handbook",
+      "source": "./",
+      "description": "Set up, check and update how a project is developed, published and operated with a coding agent"
+    }
+  ]
+}

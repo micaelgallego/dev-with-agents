@@ -1,3 +1,5 @@
 config:
   MD013: false # the tables have long lines
   MD060: false # style of the columns
+ignores:
+  - templates/*/** # with marks to fill in

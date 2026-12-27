@@ -1,0 +1,20 @@
+schema: spec-driven
+
+context: |
+  Purpose: __PURPOSE__
+  The requirements are in docs/development/requirements.md, which is their only source.
+
+  Components: ADAPT
+
+  Constraints:
+  - Configure before coding: own code only where no component does it.
+  - Secrets are configuration and never enter the repository.
+  - ADAPT
+
+rules:
+  proposal:
+    - Cite the requirements that the change covers.
+    - Say what is out of scope, and which alternatives were discarded and why.
+  tasks:
+    - Start each behaviour with the task that writes its failing test.
+    - End with the documentation that the change affects.

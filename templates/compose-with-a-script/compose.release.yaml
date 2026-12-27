@@ -1,0 +1,29 @@
+# ADAPT: the services. This one shows what each one has to have.
+name: __PROJECT__
+
+x-service: &service
+  restart: unless-stopped
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  logging: { driver: local }
+
+services:
+  app:
+    <<: *service
+    image: __IMAGE__:edge
+    read_only: true
+    env_file: .env
+    # ADAPT: how to know that it works.
+    healthcheck:
+      test: [CMD, wget, -q, -O, /dev/null, "http://127.0.0.1:8080/healthz"]
+      interval: 5s
+      retries: 20
+    # Without `ports`: only the entry has them, so this one can run twice while it is replaced.
+
+  entry:
+    <<: *service
+    image: caddy:2-alpine # ADAPT: with its exact version and its digest
+    cap_add: [NET_BIND_SERVICE]
+    command: caddy reverse-proxy --from :80 --to app:8080
+    ports: ["${BIND_ADDRESS:-127.0.0.1}:${HTTP_PORT:-8080}:80"]
+    depends_on: { app: { condition: service_healthy } }

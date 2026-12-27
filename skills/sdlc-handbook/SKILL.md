@@ -1,0 +1,63 @@
+---
+name: sdlc-handbook
+description: Set up, audit or update the development process of a project with the practices of the SDLC handbook - bot account, specifications, CI in place of review, releases, Docker Compose deployment, upgrades and dependency maintenance. Use when the user wants to start a project with these conventions, to compare a project with them, or to move to a newer version of the handbook, or when the project has a file sdlc-handbook.yaml and its process is discussed.
+---
+
+# Apply the SDLC handbook
+
+The handbook is two directories above this file: `${CLAUDE_SKILL_DIR}/../..`. Its files are the source. Do not apply a
+practice from memory.
+
+- `practices/README.md`: the index, in the order in which they are applied.
+- `practices/<id>.md`: each practice. `templates/<id>/`: its files. `templates/README.md`: the marks to fill in.
+- `adoption.md`: the file `sdlc-handbook.yaml`. `CHANGELOG.md`: what changed in each version.
+- `.claude-plugin/plugin.json`: the version of the handbook that you have.
+
+Talk in the language of the user. Write in the repository in the language of the repository.
+
+## Choose what to do
+
+- The project has no `sdlc-handbook.yaml`, and is new or almost empty: **set up**.
+- It has no `sdlc-handbook.yaml`, and there is code: **audit**, and then set up what the user chooses.
+- It has it, with an older version than yours: **update**.
+- It has it, with the same version: **audit** against what it says that it uses.
+
+## Set up
+
+1. Read the index and the repository. Then only the block at the top of each practice: `ask`, `requires` and `options`.
+2. Propose which practices to use, in a short table: the practice, its option, and one line with the reason. Propose few. What
+   the project does not need goes to `not-used` with its reason. The section *When not to use it* decides.
+3. Ask at once everything that the repository does not answer, and that would change the result. For the rest, take the
+   recommended option and say so.
+4. After the user says yes, write `sdlc-handbook.yaml`, and apply the practices one by one, in the order of the index. For each:
+   1. Read it whole.
+   2. Copy its templates, with the same paths. Do not overwrite a file that exists: join them.
+   3. Fill in the marks. An `ADAPT:` that you cannot resolve is a question, and not something to invent.
+   4. Go through *How to check it*. Run what can be run.
+   5. Commit it apart. Once `issue-to-merge` is applied, with its own pull request.
+5. The steps with 👤 are of the user: accounts, credentials, and rules of the repository. Join them in one list at the end, in
+   order, with the exact address and what to press. Never ask for a secret in the conversation: say where to save it.
+6. Finish with what works, what waits for the user, and what has not been checked.
+
+Before the repository has the rules of its branch, the first commits can go directly. After that, never.
+
+## Audit
+
+Change nothing. For each practice, look at *How to check it* and at what the repository does. Answer with a table: the practice,
+`done`, `partly`, `missing` or `not needed`, the evidence, and what it would give. Put first the three that are worth most for
+this project, with the reason. Something done in another way that works is not missing: it goes in `different`.
+
+## Update
+
+1. Compare the version of `sdlc-handbook.yaml` with yours, and read `CHANGELOG.md` between them.
+2. Tell the user only what affects the practices that they use, and the new ones that could be useful. Say what each change
+   asks for.
+3. Apply what they choose, as in *Set up*. Write what they do not want in `different` or `not-used`, with its reason. Change
+   `handbook` to your version.
+
+## Rules
+
+- Do not publish, delete, pay or change who has access without a yes of the user to exactly that.
+- Do not say that a practice is applied if its checks have not been done. Say which ones are left.
+- If the project already has a convention that works, the convention wins.
+- If a practice is wrong or is not enough, say it, and offer to propose a change in the handbook.

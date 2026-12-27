@@ -1,0 +1,147 @@
+#!/usr/bin/env bash
+# Install and operate __PROJECT__. Put this file alone in an empty directory: the options (.env) and the
+# Compose file (compose.yaml) are written next to it. It only needs Docker.
+set -euo pipefail
+
+version=${VERSION:-0.0.0} # x-release-please-version
+image=__IMAGE__
+directory=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+# ADAPT: the services that can run twice at the same time, in the order in which they need each other.
+twice=(app)
+
+usage() {
+  cat <<'TEXT'
+Usage: ./__PROJECT__ <command>
+
+  install              Write the options and the secrets, and start it
+  start                Start it, or apply a change in .env
+  stop                 Stop it, without deleting anything
+  status, logs         What runs, and what it says
+  backup               Copy the data, the options and the version
+  restore <directory>  Go back to a copy
+  upgrade [version]    Copy, and change to the version of this file, or to another one
+  uninstall [--data]   Remove it. With --data, also what it has kept
+TEXT
+}
+
+fail() {
+  echo "$*" >&2
+  exit 1
+}
+
+compose() {
+  docker compose --project-directory "$directory" "$@"
+}
+
+needs_installation() {
+  [ -f "$directory/.env" ] && [ -f "$directory/compose.yaml" ] \
+    || fail "It is not installed in $directory. Run: ./__PROJECT__ install"
+}
+
+confirm() {
+  local answer
+  read -r -p "$1 Write 'yes' to go on: " answer
+  [ "$answer" = yes ] || fail "Nothing has changed."
+}
+
+# The image has the Compose file of its version. ADAPT: also the command that checks the options.
+write_compose() {
+  docker run --rm --entrypoint cat "$image:$1" /release/compose.yaml > "$directory/compose.yaml.new"
+  mv "$directory/compose.yaml.new" "$directory/compose.yaml"
+}
+
+# The new container starts next to the old one. If it does not work, the old one goes on.
+replace() {
+  local service=$1 old
+  old=$(compose ps --quiet "$service")
+  case $old in "" | *$'\n'*) return ;; esac
+  [ "$(docker inspect --format '{{index .Config.Labels "com.docker.compose.config-hash"}}' "$old")" \
+    != "$(compose config --hash "$service" | cut -d ' ' -f 2)" ] || return 0
+  echo "Replacing $service."
+  if ! compose up --detach --wait --wait-timeout 300 --no-deps --no-recreate --scale "$service=2" "$service"; then
+    compose ps --all --quiet "$service" | grep -vxF "$old" | xargs docker rm --force > /dev/null
+    fail "The new $service does not work, so the previous one goes on."
+  fi
+  docker stop --time 60 "$old" > /dev/null
+  docker rm "$old" > /dev/null
+}
+
+start() {
+  local service
+  compose config --quiet || fail "Something is wrong in .env. Nothing has changed."
+  for service in "${twice[@]}"; do replace "$service"; done
+  compose up --detach --wait --remove-orphans
+  echo "Ready."
+}
+
+install() {
+  [ ! -f "$directory/.env" ] || fail "It is already installed. To change the options, edit .env and run: ./__PROJECT__ start"
+  write_compose "$version"
+  # ADAPT: the options, each one with its explanation, and the secrets.
+  (
+    umask 077
+    cat > "$directory/.env" <<TEXT
+# Options. After a change, run: ./__PROJECT__ start
+# Address where it listens. 0.0.0.0 is every network of the machine.
+BIND_ADDRESS=127.0.0.1
+HTTP_PORT=8080
+
+# Secrets, generated for this installation. Keep a copy of this file.
+SECRET_KEY=$(od -An -N32 -tx1 /dev/urandom | tr -d ' \n')
+TEXT
+  )
+  start
+}
+
+backup() {
+  local copy
+  copy="$directory/backups/$(date -u +%Y%m%dT%H%M%SZ)"
+  (
+    umask 077
+    mkdir -p "$copy.part"
+    cp "$directory/.env" "$directory/compose.yaml" "$copy.part/"
+    # ADAPT: the data, with the tool of each database. For PostgreSQL:
+    # compose exec -T postgres pg_dumpall --username postgres --clean --if-exists > "$copy.part/postgres.sql"
+  )
+  mv "$copy.part" "$copy" # With its name, it is complete.
+  echo "Copied in $copy"
+}
+
+restore() {
+  local copy=${1:-}
+  [ -f "$copy/compose.yaml" ] || fail "That is not a copy: '$copy'"
+  confirm "What was written after the copy will be lost."
+  compose down
+  cp "$copy/.env" "$copy/compose.yaml" "$directory/"
+  # ADAPT: the data, before starting the rest.
+  start
+}
+
+upgrade() {
+  backup
+  write_compose "${1:-$version}"
+  start
+}
+
+uninstall() {
+  if [ "${1:-}" = --data ]; then
+    confirm "All the data will be deleted."
+    compose down --volumes --remove-orphans
+    rm -f "$directory/.env" "$directory/compose.yaml"
+  else
+    compose down --remove-orphans
+    echo "The data and the options are still here. To start it again: ./__PROJECT__ start"
+  fi
+}
+
+command=${1:-}
+[ $# -eq 0 ] || shift
+case $command in
+  install) install ;;
+  start | backup) needs_installation && "$command" ;;
+  restore | upgrade | uninstall) needs_installation && "$command" "$@" ;;
+  stop) needs_installation && compose stop ;;
+  status) needs_installation && compose ps "$@" ;;
+  logs) needs_installation && compose logs "$@" ;;
+  *) usage ;;
+esac

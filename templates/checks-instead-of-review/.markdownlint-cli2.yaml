@@ -1,0 +1,7 @@
+config:
+  MD013: false # the tables have long lines
+  MD041: false # CLAUDE.md and the templates of GitHub have no title
+  MD060: false # style of the columns
+gitignore: true
+ignores:
+  - CHANGELOG.md # generated
