@@ -18,7 +18,8 @@ The requirements are in [docs/development/requirements.md](docs/development/requ
 - Write the failing test first, and see it fail for the right reason.
 - Write for who has not read your conversation with the maintainer. The reasons, the measures and what was discarded go in the
   specification, and the issue links to it. Without a specification, the issue is understood by itself.
-- Keep pull requests small. Do not mix unrelated clean-ups.
+- One pull request for each change, with a commit for each step. What is independent goes in another one.
+- While you write, run the tests of what you touch. The CI runs all of them at the end, and decides the merge.
 - Use the documentation of the pinned version of each component, not memory.
 - Pin versions: images by digest, GitHub Actions by commit.
 - Publish ports on `127.0.0.1` in development. Docker bypasses the firewall of the machine.

@@ -141,13 +141,13 @@ The title of the pull request, such as `feat: export the orders`, gives the next
 
 # When a change is large
 
-One issue, one specification with its **design**, and several pull requests.
+One issue, one specification with its **design**, and one pull request.
 
-1. The **first** pull request only adds the specification
-2. **Each step** has its own pull request, with its own small specification
-3. The **last** one archives the large specification, and closes the issue
+- **A commit for each step**, that passes the tests of what it touches, in the machine of the agent
+- **The whole CI at the end**: it decides the merge
+- **What is independent goes apart**, and several can go at the same time
 
-> What failed: a redesign only had the specification of its first step. The rest was in the conversation.
+> What failed: a pull request for each step. Each one waited from 15 to 20 minutes of CI for the previous one, and most of the time was waiting.
 
 ---
 
