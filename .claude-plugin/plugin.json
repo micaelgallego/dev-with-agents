@@ -1,7 +1,7 @@
 {
-  "name": "sdlc-handbook",
+  "name": "dev-with-agents",
   "version": "0.1.0",
   "description": "Set up, check and update how a project is developed, published and operated with a coding agent",
-  "repository": "https://github.com/micaelgallego/sdlc-handbook",
+  "repository": "https://github.com/micaelgallego/dev-with-agents",
   "license": "Apache-2.0"
 }

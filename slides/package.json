@@ -1,10 +1,10 @@
 {
-  "name": "sdlc-handbook-slides",
+  "name": "dev-with-agents-slides",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "slidev",
-    "build": "slidev build --base /sdlc-handbook/"
+    "build": "slidev build --base /dev-with-agents/"
   },
   "dependencies": {
     "@slidev/cli": "53.5.2",

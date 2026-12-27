@@ -60,7 +60,7 @@ Always with the same parts, so that a person or an agent finds them:
 
    | Field | What it says |
    |---|---|
-   | `id`, `since` | Its identifier, and the version of the handbook in which it appeared |
+   | `id`, `since` | Its identifier, and the version of the guide in which it appeared |
    | `experience` | `used`, `started` or `designed` |
    | `options` | What can be chosen, with its values |
    | `requires`, `related` | The practices that must be applied before, and the ones worth reading |

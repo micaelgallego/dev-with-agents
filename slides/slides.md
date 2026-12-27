@@ -39,7 +39,7 @@ One person says what they want, and has it working the same day.
 
 # An opinionated guide
 
-One development process, in one place, to use as a guide in your projects.
+A development process, and decisions of technology for web services, in one place.
 
 - **It takes a position**: for each problem, one recommended way, with its reason
 - **It is a common framework**: whoever arrives, a person or an agent, already knows how the project works
@@ -258,14 +258,14 @@ As experience grows, some limits are relaxed. Each one is a decision, with its d
 # Use it in your project
 
 ```text
-/plugin install sdlc-handbook --marketplace micaelgallego/sdlc-handbook
-/sdlc-handbook
+/plugin install dev-with-agents --marketplace micaelgallego/dev-with-agents
+/dev-with-agents
 ```
 
 It asks, proposes **few** practices, applies them, and gives you the list of what only you can do.
 
 ```yaml
-handbook: 0.1.0
+version: 0.1.0
 practices:
   bot-account: { token: fine-grained, merge: automatic }
 not-used:
@@ -284,4 +284,4 @@ That is what is missing here
 
 <br>
 
-[github.com/micaelgallego/sdlc-handbook](https://github.com/micaelgallego/sdlc-handbook)
+[github.com/micaelgallego/dev-with-agents](https://github.com/micaelgallego/dev-with-agents)

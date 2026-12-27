@@ -1,6 +1,10 @@
-# SDLC handbook
+# dev-with-agents
 
-How to develop, publish and operate a small web service when a coding agent does most of the work and a person decides.
+How to develop, publish and operate a web service when a coding agent does most of the work and a person decides.
+
+It is an opinionated guide for one developer and a coding agent. It has a development process, and also decisions of technology
+for one kind of application: web services deployed with Docker Compose. It is a common framework, and not a rule: there are
+optional parts, and a project can do something in another way.
 
 ## Why
 
@@ -29,7 +33,7 @@ Compose.
 |---|---|
 | [Practices](practices/README.md) | Each one says which problem it solves, how, with which options, and when not to use it |
 | [Templates](templates/README.md) | The files of the practices, ready to adapt: rules for the agent, workflows, scripts |
-| [Skill](skills/sdlc-handbook/SKILL.md) | Claude Code applies them with you: it asks, proposes few, and says what only you can do |
+| [Skill](skills/dev-with-agents/SKILL.md) | Claude Code applies them with you: it asks, proposes few, and says what only you can do |
 | [Slides](slides/slides.md) | The same in twenty minutes, to present it to others |
 
 ## Use it
@@ -37,23 +41,23 @@ Compose.
 With Claude Code, in the directory of your project:
 
 ```text
-/plugin install sdlc-handbook --marketplace micaelgallego/sdlc-handbook
-/sdlc-handbook
+/plugin install dev-with-agents --marketplace micaelgallego/dev-with-agents
+/dev-with-agents
 ```
 
 It sets up a new project, compares an existing one with the practices without changing it, or tells you what is new since
 your version. With another agent, give it the address of this repository and ask it to follow
-[the skill](skills/sdlc-handbook/SKILL.md).
+[the skill](skills/dev-with-agents/SKILL.md).
 
 By hand:
 
 1. Read the [index](practices/README.md), and choose. None is mandatory, and few projects need all.
-2. Write your choice in [`sdlc-handbook.yaml`](adoption.md), with the version of the handbook and the options.
+2. Write your choice in [`dev-with-agents.yaml`](adoption.md), with the version of the guide and the options.
 3. Apply them in the order of the index. The steps that only a person can do, such as creating accounts, are marked with 👤.
 
 ## Versions
 
-The handbook has versions, such as 0.1.0, and each one has its tag and its [changes](CHANGELOG.md):
+The guide has versions, such as 0.1.0, and each one has its tag and its [changes](CHANGELOG.md):
 
 - **Major**: a practice changes so much that who uses it has to do something.
 - **Minor**: a new practice, or a new option.
