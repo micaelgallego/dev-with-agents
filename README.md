@@ -2,28 +2,54 @@
 
 How to develop, publish and operate a small web service when a coding agent does most of the work and a person decides.
 
-Each practice comes from a real project, where it was used and where it failed. The first one is
-[queve-nano](https://github.com/queve-ai/queve-nano), a platform of some 25 services deployed with Docker Compose.
+## Why
 
-> [!NOTE]
-> The first version is being written: the practices are here, and the templates and the skill are not yet.
+With coding agents, most of the ceremony of software development is no longer needed. Nobody has to estimate, divide the work
+between people, hold a meeting to say how it is going, or wait days for a review. One person says what they want, and has it
+working the same day.
+
+But something has to take its place. How do you know that it works, if nobody has read the code? Who published that version?
+How is it upgraded without losing data? Why was it done so? Each project that starts without an answer discovers it again,
+usually after a failure.
+
+The answers are almost always the same. They are here, written once:
+
+- **A project starts with them**, and spends its time on what makes it different.
+- **They are known by whoever arrives**, a person or an agent, because all the projects work in the same way.
+- **They improve.** What one project learns is added here, and the others can take it: each one knows on which version it is
+  based, and what has changed since then.
+
+Everything comes from real use. Each practice says what failed and when it is not worth it, and how much it has been tested.
+The first project is [queve-nano](https://github.com/queve-ai/queve-nano), a platform of some 25 services deployed with Docker
+Compose.
 
 ## What there is
 
-| | For whom | State |
-|---|---|---|
-| [Practices](practices/README.md) | People, and agents. Each one says which problem it solves, how, with which options, and when not to use it | Ready |
-| Templates | A new project: the files of each practice, ready to adapt | Planned |
-| Skill | Claude Code: it asks about your project, chooses the practices with you and applies them | Planned |
+| | For whom |
+|---|---|
+| [Practices](practices/README.md) | Each one says which problem it solves, how, with which options, and when not to use it |
+| [Templates](templates/README.md) | The files of the practices, ready to adapt: rules for the agent, workflows, scripts |
+| [Skill](skills/sdlc-handbook/SKILL.md) | Claude Code applies them with you: it asks, proposes few, and says what only you can do |
+| [Slides](slides/slides.md) | The same in twenty minutes, to present it to others |
 
-## Use it in your project
+## Use it
 
-1. Choose the [practices](practices/README.md) and their options. None is mandatory, and few projects need all.
-2. Write them in a file [`sdlc-handbook.yaml`](adoption.md), with the version of the handbook. It says on what your
-   project is based, and lets you know later what has changed.
-3. Follow each one. The steps that only a person can do, such as creating accounts and tokens, are marked.
+With Claude Code, in the directory of your project:
 
-With an agent, give it the address of this repository and ask it to do the same.
+```text
+/plugin install sdlc-handbook --marketplace micaelgallego/sdlc-handbook
+/sdlc-handbook
+```
+
+It sets up a new project, compares an existing one with the practices without changing it, or tells you what is new since
+your version. With another agent, give it the address of this repository and ask it to follow
+[the skill](skills/sdlc-handbook/SKILL.md).
+
+By hand:
+
+1. Read the [index](practices/README.md), and choose. None is mandatory, and few projects need all.
+2. Write your choice in [`sdlc-handbook.yaml`](adoption.md), with the version of the handbook and the options.
+3. Apply them in the order of the index. The steps that only a person can do, such as creating accounts, are marked with 👤.
 
 ## Versions
 
@@ -34,6 +60,11 @@ The handbook has versions, such as 0.1.0, and each one has its tag and its [chan
 - **Patch**: a correction, or a better explanation.
 
 Before 1.0.0, a minor version can also ask for changes. It says so.
+
+## Contribute
+
+What your project has learned is what is missing here: a practice that failed, another option, a case where it is not worth it.
+Open an issue and say what happened. A practice needs a real project behind it.
 
 ## License
 
