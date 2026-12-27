@@ -13,6 +13,7 @@ context: |
 
 rules:
   proposal:
+    - Write it for who has not read any conversation about it. Say why, with facts or measures, and when it is finished.
     - Cite the requirements that the change covers.
     - Say what is out of scope, and which alternatives were discarded and why.
   tasks:
