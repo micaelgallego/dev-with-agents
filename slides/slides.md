@@ -13,27 +13,21 @@ fonts:
 
 # How to develop a web service in the coding agents era
 
+Project lifecycle and non-functional requirements,
+in a coherent set of opinionated good practices
+
 <!-- The slides follow the order of the practices. Each one has its page in the repository, with the steps. -->
 
 ---
 
-# An agent removes most of the ceremony
+# The agent takes care of most of the ceremony
 
-No estimates, no division of the work, no meetings to say how it is going, no days waiting for a review.
+- **The agent** writes the code, and also the issues, the specifications, the tests, the documentation and the notes of each version
+- **The developer** focuses on taking decisions, and on reviewing the code that is generated
 
-One person says what they want, and has it working the same day.
+<br>
 
-<v-click>
-
-**But something has to answer the same questions:**
-
-- How do you know that it works, if nobody has read the code?
-- Who published that version, and why was it done so?
-- How is it upgraded without losing data?
-
-</v-click>
-
-<!-- These questions were answered by people and by habits. Without them, each project discovers the answers again. -->
+The agent develops the code, but **the process is recorded in the repository**, so that it can be followed.
 
 ---
 
@@ -45,10 +39,6 @@ A development process, and decisions of technology for web services, in one plac
 - **It is a common framework**: whoever arrives, a person or an agent, already knows how the project works
 - **It is not all or nothing**: there are optional parts, and you can do something in another way
 
-<br>
-
-22 practices, from a real project of some 25 services. Each one says when **not** to use it, and what failed.
-
 ---
 
 # For whom: one developer and a coding agent
@@ -58,7 +48,7 @@ A development process, and decisions of technology for web services, in one plac
 
 **Now**
 
-One person, who decides, and one agent, that does most of the work.
+One developer, who decides, and one agent, that does most of the work.
 
 </div>
 <div class="border rounded p-5 opacity-60">
@@ -74,31 +64,43 @@ Several developers, each one with their agent. It is not covered yet.
 
 ---
 
-# The person decides, the agent does the rest
+# The developer decides, the agent does the rest
 
-| | The agent | The person |
+| | The developer | The agent |
 |---|---|---|
-| What to build | Proposes, with measures | **Decides**, by groups |
-| Code, tests, documentation | Writes them | Tries the result |
-| Pull requests | Merge if the checks pass | Reads the ones they want |
-| A new version | Rehearses it | **Says yes** |
-| Accounts and credentials | Says which steps | **Does them** |
+| What to build | Says what is needed, and **decides** | Asks, and gives options |
+| Code, tests, documentation | Reviews and tries the result | Writes them |
+| Pull requests | Reads the ones they want | Merge if the checks pass |
+| A new version | **Says yes** | Rehearses it |
+| Accounts and credentials | **Creates them** | Says which steps |
 
-They talk in a conversation. **The result is always in the repository**, because a session can disappear at any moment.
+What to build comes out of a **conversation**. Its result is written in the repository.
 
 ---
 
-# The agent has its own account
+# The practices, in five groups
+
+| Group | What it answers | Practices |
+|---|---|---|
+| **1. Begin** | Who does what | Bot account, agent session, decisions |
+| **2. Develop** | From idea to tested code | Issues, checks, specifications, own code, guides, privacy |
+| **3. Deploy** | How it is installed | Docker Compose, containers, configuration, modules |
+| **4. Publish, operate** | How it reaches people | Releases, backups, upgrades, alerts |
+| **5. Maintain** | How it stays up to date | Dependencies, patches, night review |
+
+Each practice has its number, such as <span class="n">2.1</span>
+
+---
+
+# The agent has its own account <span class="n">1.1</span>
 
 - Its name says that it is a bot, and its profile, who is responsible
 - It can write, and **cannot change the rules**
-- So the limits that the person sets are real
-
-> What failed: the machine had the identity of a person in Git, and a new repository would have published their address.
+- So the limits that the developer sets are real
 
 ---
 
-# Everything is written down
+# Everything is written down <span class="n">1.3</span> <span class="n">2.4</span>
 
 The conversation is lost. What stays has to explain the result, **and how it was reached**.
 
@@ -113,7 +115,7 @@ The reasons are in the **repository**, with the code. Issues only live in GitHub
 
 ---
 
-# Issue, specification and pull request
+# Issue, specification and pull request <span class="n">2.1</span>
 
 <div class="grid grid-cols-3 gap-5 mt-4 text-xl leading-snug">
 <div class="border rounded p-4"><b>Issue</b><br><i>What is missing</i><br><br>The reason, in two sentences, and a link to the specification.<br><br>For the discussion.</div>
@@ -125,7 +127,7 @@ None of them needs the conversation to be understood. Without a change in behavi
 
 ---
 
-# How a change goes through them
+# How a change goes through them <span class="n">2.1</span>
 
 | Step | What is left |
 |---|---|
@@ -139,7 +141,7 @@ The title of the pull request, such as `feat: export the orders`, gives the next
 
 ---
 
-# When a change is large
+# When a change is large <span class="n">2.1</span>
 
 One issue, one specification with its **design**, and one pull request.
 
@@ -151,7 +153,7 @@ One issue, one specification with its **design**, and one pull request.
 
 ---
 
-# Specify before coding
+# Specify before coding <span class="n">2.4</span>
 
 An agent does what it has understood, very fast. A misunderstanding is not seen in the code: it is correct.
 
@@ -163,9 +165,9 @@ An agent does what it has understood, very fast. A misunderstanding is not seen 
 
 ---
 
-# Checks in place of a review
+# Checks that do not depend on a review <span class="n">2.2</span>
 
-Nobody reads each line. Then something else has to say no, and the agent cannot remove it.
+The developer reviews what matters, and not each line. Something else has to say no, and the agent cannot remove it.
 
 - **One** required check, that sums up all the others
 - Tests of what people do, with the real components
@@ -175,7 +177,7 @@ Nobody reads each line. Then something else has to say no, and the agent cannot 
 
 ---
 
-# As little own code as possible
+# Optional: as little own code as possible <span class="n">2.5</span>
 
 An agent writes code almost for free. Maintaining it is not free.
 
@@ -184,56 +186,58 @@ An agent writes code almost for free. Maintaining it is not free.
 | Alerts | 0 | 40 | You know that something has failed when people complain |
 | Batches | 935 | 355 | Each person writes a program that sends their requests |
 
-With the last column, the person can decide.
+**It depends a lot on the project**: with less code there can also be fewer features. The table helps the developer to decide.
 
 ---
 
-# One script to deploy it
+# One script to install and operate it <span class="n">3.1</span> <span class="n">3.3</span>
+
+Under the hood, everything is **Docker Compose**. A script joins its commands with the checks and the copies. In an example project, `shop`:
 
 ```bash
-./product install | start | stop | status | logs
-./product backup | restore | upgrade | uninstall
+./shop install    # write the options, generate the secrets, and start
+./shop status     # what is running (and: logs, start, stop)
+./shop backup     # copy the data, the options and the version (and: restore)
+./shop upgrade    # copy, and change to a new version
 ```
 
-- One file, that only needs Docker
-- Few options, explained. The secrets, generated
+- Who installs it only needs Docker and this file
 - It checks everything **before** changing anything
-- A trial in minutes, with examples, and a production deployment, without them
 
 ---
 
-# Upgrade while people use it
+# Upgrade without stopping the service <span class="n">4.2</span> <span class="n">4.3</span>
 
-The new container starts next to the old one. If it does not work, the old one goes on.
+A new version is installed while people use the service: without an interruption, or with the shortest one.
 
-| On one machine | Without an answer |
-|---|---|
-| Before | 81 to 101 seconds |
-| When the entry changes | About 2 seconds |
-| When it does not | 0 failed requests of some 9,000 |
-
-And always a copy first, with a restore that is tested.
+- **One next to the other**: the new container starts, and the old one leaves when the new one works
+- **If the new one fails**, the old one goes on
+- **What there is only one of**, such as the database, stops for some seconds, and only if it changes
+- **Always a copy first**, with a restore that is tested
+- **A test uses the service** during the upgrade
 
 ---
 
-# Publish
+# Releases <span class="n">4.1</span> <span class="n">5.2</span>
 
 - Each merge publishes a development image
 - A pull request is always open with the next version and its notes
-- **Something new** (`0.8.0`): the person says yes, after a rehearsal
+- **Something new** (`0.8.0`): the developer says yes, after a rehearsal
 - **Only corrections** (`0.7.1`): by itself, once a week, from its own branch
 
-> What failed: a version every few hours. It tired the person who had to approve them.
+> What failed: a version every few hours. It tired the developer, who had to approve them.
 
 ---
 
-# Dependencies, in three lanes
+# Automatic dependency updates <span class="n">5.1</span> <span class="n">5.3</span>
+
+Each new version goes in one of three lanes:
 
 | Lane | What | Who |
 |---|---|---|
 | Automatic | Patches, and libraries | Nobody, if the checks pass |
 | Agent | New versions of the services, and what the checks reject | The agent reads the notes |
-| Maintainer | Databases, and what cannot be tested | The person |
+| Developer | Databases, and what cannot be tested | The developer decides |
 
 With no session open, an agent with a small model does it at night.
 
@@ -241,11 +245,11 @@ With no session open, an agent with a small model does it at night.
 
 ---
 
-# Known risks
+# Automatic dependency updates: the risks <span class="n">5.1</span> <span class="n">5.3</span>
 
 Written down and accepted, not discovered:
 
-- Nobody reads everything that is merged
+- Nobody reads everything that is merged by itself
 - The notes of a dependency are written by strangers, and an agent reads them
 - What is not tested does not fail: it waits
 
@@ -278,9 +282,9 @@ Your project knows on which version it is based, and what has changed since then
 class: text-center
 ---
 
-# What did your project learn?
+# Help to improve it
 
-That is what is missing here
+Have you used it? Open an issue: what did not work, or what is missing
 
 <br>
 
