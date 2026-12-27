@@ -80,13 +80,13 @@ What to build comes out of a **conversation**. Its result is written in the repo
 
 # The practices, in five groups
 
-| Group | What it answers | Practices |
-|---|---|---|
-| **1. Begin** | Who does what | Bot account, agent session, decisions |
-| **2. Develop** | From idea to tested code | Issues, checks, specifications, own code, guides, privacy |
-| **3. Deploy** | How it is installed | Docker Compose, containers, configuration, modules |
-| **4. Publish, operate** | How it reaches people | Releases, backups, upgrades, alerts |
-| **5. Maintain** | How it stays up to date | Dependencies, patches, night review |
+| Group | Practices |
+|---|---|
+| **1. Begin** | Bot account, session of the agent, log of decisions |
+| **2. Develop** | Issues, checks, private data, specifications, own code, guides |
+| **3. Deploy** | Docker Compose, containers, configuration, development and release, trial and production, optional modules |
+| **4. Publish and operate** | Releases, backups, upgrades, alerts and logs |
+| **5. Maintain** | Dependencies, patches of a version, review with no session open |
 
 Each practice has its number, such as <span class="n">2.1</span>
 
