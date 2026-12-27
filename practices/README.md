@@ -70,6 +70,6 @@ Always with the same parts, so that a person or an agent finds them:
 2. **The problem**, and **what to do** about it.
 3. **Options**, with one recommended.
 4. **How**. The steps that only a person can do are marked with 👤.
-5. **How to check it**: when all is ticked, it is applied.
+5. **How to check it**: when all is ticked, it is applied. The ones with 👤 need a person.
 6. **When not to use it**.
 7. **What we learned**: only what really happened.

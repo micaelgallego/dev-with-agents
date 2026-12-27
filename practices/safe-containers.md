@@ -53,7 +53,8 @@ user. There is an example in the [template](../templates/compose-with-a-script/c
 ## How to check it
 
 - [ ] `ss --listening --tcp --numeric` in the machine only shows the ports that you expect.
-- [ ] The test fails if you write `ports: ["8080:80"]`.
+- [ ] The test fails if you write `ports: ["8080:80"]`, also in the Compose file that is published.
+- [ ] Each service of the published file has `cap_drop` and `no-new-privileges`, or a comment with the reason why it cannot.
 
 ## When not to use it
 
@@ -61,6 +62,8 @@ In a trial of five minutes in your computer. Not in the one that you publish.
 
 ## What we learned
 
+- **What no test asks for is forgotten.** In the first audit of queve-nano, 11 of its 24 services had neither `cap_drop` nor
+  `no-new-privileges`, among them the entry and the databases. This practice already counted as used.
 - **To know how much disk was free, a tool asked for all the files of the machine.** It was not necessary: from inside, it could
   already see the disk of Docker.
 - **The logs could reach their store without the socket**, because Docker sends them by itself.

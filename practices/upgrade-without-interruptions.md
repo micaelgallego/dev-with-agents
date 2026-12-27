@@ -31,7 +31,10 @@ version say it.
 |---|---|
 | Before | From 81 to 101 seconds |
 | After, when the entry changes | From 1 to 2 seconds |
-| After, when it does not | 0 failed requests |
+| After, when it does not | 0 failed requests, asking each part twice a second |
+
+Twice a second can miss a lost request (step 6), so the last row says that there was no long interruption, and not that nothing
+is ever lost.
 
 ## Options
 
@@ -61,13 +64,13 @@ much more to maintain.
    open. Twice a second is too little: in a test, it found nothing where 20 found a lost request in each upgrade.
 
 7. If the new one does not start, show its last logs before removing it, and put back the files of the previous version. If not,
-   the next start tries the broken one again.
+   the next start tries the broken one again. The template does it; queve-nano, not yet.
 
 ## How to check it
 
 - [ ] The upgrade test fails if a part does not answer for more than some seconds.
 - [ ] With a new version that does not start, the old one goes on answering.
-- [ ] Try by hand what the test does not do: sign in, write, and create something while it is upgraded.
+- [ ] 👤 Try by hand what the test does not do: sign in, write, and create something while it is upgraded.
 
 ## When not to use it
 

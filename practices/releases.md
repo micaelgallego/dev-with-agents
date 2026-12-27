@@ -57,7 +57,7 @@ And after it: download it as anybody would do, and look at its version and its i
 ## How to check it
 
 - [ ] The number, the notes and the images appear without writing anything by hand.
-- [ ] The person has said yes to that version, in the conversation, after the results of the rehearsal.
+- [ ] 👤 The person has said yes to that version, in the conversation, after the results of the rehearsal.
 
 ## When not to use it
 

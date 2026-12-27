@@ -151,7 +151,7 @@ The new container starts next to the old one. If it does not work, the old one g
 |---|---|
 | Before | 81 to 101 seconds |
 | When the entry changes | 1 to 2 seconds |
-| When it does not | 0 failed requests |
+| When it does not | 0 failed requests, asking twice a second |
 
 And always a copy first, with a restore that is tested.
 

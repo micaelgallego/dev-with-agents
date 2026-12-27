@@ -44,9 +44,26 @@ only right after the last practice. In one that already has rules, or people who
 
 ## Audit
 
-Change nothing. For each practice, look at *How to check it* and at what the repository does. Answer with a table: the practice,
-`done`, `partly`, `missing` or `not needed`, the evidence, and what it would give. Put first the three that are worth most for
-this project, with the reason. Something done in another way that works is not missing: it goes in `different`.
+Change nothing: neither files, nor branches, nor anything in GitHub.
+
+1. Look at the default branch of the remote, and not at the working copy, which can be half done. Ask where the decisions and
+   the rest of the process are, if they are not in the repository.
+2. Read each practice whole, and compare *What to do* and *How to check it* with what the repository does. The checks alone do
+   not cover everything.
+3. Do not run a check that needs a push, a pull request or a deployment. Look for proof that it already happened, such as a run
+   of the CI, and say which one. If there is none, write *not verified*, and who can do it.
+4. Answer with a table: the practice, its state, the evidence, and what it would give. Say what you have seen, and what only a
+   document says. The states are:
+
+   | State | When |
+   |---|---|
+   | `done` | All of *What to do* is seen. What is not verified goes next to it |
+   | `partly` | Something of *What to do* is missing |
+   | `different` | It is done in another way, and it works |
+   | `missing` | It is not done, and it would be useful |
+   | `not needed` | *When not to use it* applies |
+
+5. Put first the three that are worth most for this project, with the reason.
 
 ## Update
 
@@ -59,6 +76,6 @@ this project, with the reason. Something done in another way that works is not m
 ## Rules
 
 - Do not publish, delete, pay or change who has access without a yes of the user to exactly that.
-- Do not say that a practice is applied if its checks have not been done. Say which ones are left.
+- Do not say that a practice is applied without saying which of its checks have not been done.
 - If the project already has a convention that works, the convention wins.
 - If a practice is wrong or is not enough, say it, and offer to propose a change in the handbook.
