@@ -23,7 +23,7 @@ of a version have to be written by hand.
 
 Everything follows the same way, and each step leaves something that a machine can read:
 
-1. **Issue.** What is missing and why. Short: the design is in the [specification](specifications.md).
+1. **Issue.** Why, what changes and how to know that it is finished. It is understood without the conversation: see below.
 2. **Branch**, from the default one, that lives hours: `<issue>-<change>`, such as `42-add-keys-page`.
 3. **Test that fails**, code, and documentation. In the same pull request.
 4. **Pull request**, with a title of [Conventional Commits](https://www.conventionalcommits.org) and `Closes #42`.
@@ -38,6 +38,22 @@ The title is the important part. From it come the number of the next version and
 | `docs`, `test`, `ci`, `refactor`, `chore` | The rest | No |
 
 Write it for who uses the product: `feat: alerts by email or webhook`, and not `feat: add grafana provisioning`.
+
+### An issue that is understood without the conversation
+
+The person and the agent decide in a conversation that nobody else reads, and that is lost. The issue is for who was not there:
+
+- **Why**, with the facts or the measures that led to it.
+- **What changes, and what does not.**
+- **What was discarded**, and why.
+- **How to know that it is finished.**
+
+It never says "as agreed" or "option 2". A small task needs two sentences, and the first one is the reason. The detail of the
+design goes in the [specification](specifications.md), but the issue does not wait for it: it may not exist yet, and a large
+change has several.
+
+Before creating it, ask: could a new session, only with this text, do the work and explain why? The same goes for the
+specification and the pull request.
 
 ## Options
 
@@ -59,6 +75,7 @@ Write it for who uses the product: `feat: alerts by email or webhook`, and not `
 
 ## How to check it
 
+- [ ] A new session, only with the text of an open issue, can say why it is needed, what was discarded and when it is finished.
 - [ ] A pull request with the title `Update stuff` fails.
 - [ ] `git log --oneline` of the default branch can be read as a list of changes.
 - [ ] A merged pull request has closed its issue, and its branch has disappeared.
@@ -69,6 +86,9 @@ A repository of one person with notes or experiments does not need issues. The t
 
 ## What we learned
 
+- **An issue said what, and not why.** A large redesign was agreed in the conversation, and the reasons, the measures and what was
+  discarded stayed there. When the person asked for a link that explained it, there was none, and the issue had to be
+  [written again](https://github.com/queve-ai/queve-nano/issues/218). This practice asked for a *short* one.
 - **Changing the title starts the checks again**, if the workflow listens to `edited`. The previous run is cancelled, and its
   result looks like a failure.
 - **Auto-merge fails if everything has already passed**, with the message *clean status*. Then merge directly.

@@ -56,7 +56,8 @@ starts from what is written.
    from outside.
 4. Agree on what the agent never does without the person. A good start: publish a version with something new, spend money,
    delete data, change who has access, and write outside the repositories of the project.
-5. Discuss in the conversation, and leave the result in GitHub. A design discussed in the comments of a pull request makes
+5. Discuss in the conversation, and leave the result in GitHub, with its reasons and what was discarded, so that it is
+   [understood without the conversation](issue-to-merge.md#an-issue-that-is-understood-without-the-conversation). A design discussed in the comments of a pull request makes
    both wait.
 
 What the person can expect of each answer:
