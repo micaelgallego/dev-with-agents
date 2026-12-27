@@ -12,7 +12,7 @@ import sys
 
 from classify_changes import is_documentation
 
-EXEMPT = frozenset({"chore", "ci", "docs", "test"})
+EXEMPT = frozenset({"chore", "ci", "docs", "revert", "test"})
 NEW_VERSION = re.compile(r"[a-z]+\(deps\)")
 ARCHIVED = re.compile(r"openspec/changes/archive/[^/]+/")
 

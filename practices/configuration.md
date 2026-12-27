@@ -9,7 +9,7 @@ related: [optional-modules, trial-and-production]
 ask:
   - Which few options does a person really have to decide?
   - Which secrets can be generated?
-creates: [the command init, .env]
+creates: [config.py, .env]
 ---
 
 # Options for people, and secrets that are generated
@@ -40,7 +40,9 @@ And three rules:
 ## How
 
 1. Define the options in one place of the code: name, explanation, possible values and default value. The parameters, the file
-   and the check come from there.
+   and the check come from there. The template `config.py` does it in Python: it reads the current `.env` and writes the
+   complete one. Connect its `main` to a command of your image, such as `init`, which is the one that the script of
+   [`compose-with-a-script`](compose-with-a-script.md) runs to install, to change an option and to upgrade.
 2. Create `.env` with the permission `600`, and write it in one step, so that a failure does not leave half of it.
 3. Do not accept a password as a parameter, because the other users of the machine can see it. Ask for it, or read a variable.
 4. Say in the guide that without `.env` some data cannot be read, and that it must be copied.

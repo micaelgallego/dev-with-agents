@@ -59,8 +59,9 @@ hand, if you do not want another tool.
    ```
 
 5. In the CI, `openspec validate --all --strict`, and a check that rejects code without its archived change. The types of
-   [title](issue-to-merge.md) that do not need it are in the check: `chore`, `ci`, `docs`, `test`, and the new versions of the
-   dependencies.
+   [title](issue-to-merge.md) that do not need it are in the check: `chore`, `ci`, `docs`, `revert`, `test`, and the new versions
+   of the dependencies. A `revert` needs no new change, but it has to take back the specification together with the code:
+   `git revert` of the whole commit does it.
 
 A good proposal fits in a screen. It says **why** with a fact, what is **not** included, and the **alternatives** with the
 reason why they were discarded. The last part is the one that is read most, months later.
