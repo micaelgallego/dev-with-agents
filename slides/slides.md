@@ -38,8 +38,10 @@ in a coherent set of opinionated good practices
 
 **The developer focuses on**
 
-- Taking the decisions
-- Reviewing the code that is generated
+- Describing the features
+- Deciding on what the agent proposes
+- Reviewing the most important code
+- Trying the product
 
 </div>
 </div>
