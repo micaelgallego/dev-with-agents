@@ -1,17 +1,18 @@
 ---
 theme: default
-title: How to develop a web service in the coding agents era
+title: How to develop a web service in the era of coding agents
 info: An opinionated guide for one developer and a coding agent
 class: text-center
 transition: none
 colorSchema: light
+selectable: true
 fonts:
-  sans: system-ui, Liberation Sans, sans-serif
+  sans: Inter Variable, system-ui, sans-serif
   mono: ui-monospace, Liberation Mono, monospace
   provider: none
 ---
 
-# How to develop a web service in the coding agents era
+# How to develop a web service in the era of coding agents
 
 Project lifecycle and non-functional requirements,
 in a coherent set of opinionated good practices
@@ -22,10 +23,26 @@ in a coherent set of opinionated good practices
 
 # The agent takes care of most of the ceremony
 
-- **The agent** writes the code, and also the issues, the specifications, the tests, the documentation and the notes of each version
-- **The developer** focuses on taking decisions, and on reviewing the code that is generated
+<div class="cards">
+<div>
 
-<br>
+**The agent writes**
+
+- The code and its tests
+- The issues and the specifications
+- The documentation
+- The notes of each version
+
+</div>
+<div>
+
+**The developer focuses on**
+
+- Taking the decisions
+- Reviewing the code that is generated
+
+</div>
+</div>
 
 The agent develops the code, but **the process is recorded in the repository**, so that it can be followed.
 
@@ -43,15 +60,15 @@ A development process, and decisions of technology for web services, in one plac
 
 # For whom: one developer and a coding agent
 
-<div class="grid grid-cols-2 gap-8 mt-6">
-<div class="border rounded p-5">
+<div class="cards">
+<div>
 
 **Now**
 
 One developer, who decides, and one agent, that does most of the work.
 
 </div>
-<div class="border rounded p-5 opacity-60">
+<div class="later">
 
 **Later, perhaps**
 
@@ -74,7 +91,7 @@ Several developers, each one with their agent. It is not covered yet.
 | A new version | **Says yes** | Rehearses it |
 | Accounts and credentials | **Creates them** | Says which steps |
 
-What to build comes out of a **conversation**. Its result is written in the repository.
+What to build comes out of a **conversation**, and is then written down.
 
 ---
 
@@ -94,9 +111,24 @@ Each practice has its number, such as <span class="n">2.1</span>
 
 # The agent has its own account <span class="n">1.1</span>
 
-- Its name says that it is a bot, and its profile, who is responsible
-- It can write, and **cannot change the rules**
-- So the limits that the developer sets are real
+<div class="cards">
+<div>
+
+**It is known**
+
+Its name says that it is a bot, and its profile, who is responsible.
+
+</div>
+<div>
+
+**It has limits**
+
+It can write, and cannot change the rules, the secrets or who has access.
+
+</div>
+</div>
+
+So the limits that the developer sets are **real**: the agent works inside them.
 
 ---
 
@@ -115,21 +147,39 @@ The conversation is lost. What stays has to explain the result, **and how it was
 
 | Question | Where is the answer |
 |---|---|
-| What does it do today? | The code, its tests and `openspec/specs/` |
-| Why was it changed, and what was discarded? | `openspec/changes/archive/` |
+| What does it do today? | Code, tests and `openspec/specs/` |
+| Why was it changed so? | `openspec/changes/archive/` |
 | Why do we work in this way? | The log of decisions |
 | What is missing? | The issues |
 
-The reasons are in the **repository**, with the code. Issues only live in GitHub: who has a copy of the code does not see them.
+The reasons are in the **repository**, with the code. Issues only live in GitHub.
 
 ---
 
 # Issue, specification and pull request <span class="n">2.1</span>
 
-<div class="grid grid-cols-3 gap-5 mt-4 text-xl leading-snug">
-<div class="border rounded p-4"><b>Issue</b><br><i>What is missing</i><br><br>The reason, in two sentences, and a link to the specification.<br><br>For the discussion.</div>
-<div class="border rounded p-4"><b>Specification</b><br><i>Why, and how</i><br><br>The facts, what was discarded and scenarios to test.<br><br>In the repository.</div>
-<div class="border rounded p-4"><b>Pull request</b><br><i>What changes</i><br><br>The specification, the tests, the code and the documentation, together.<br><br>It says <code>Closes #42</code>.</div>
+<div class="cards">
+<div>
+
+**Issue**<br>*What is missing*
+
+The reason, in two sentences, and a link to the specification. For the discussion.
+
+</div>
+<div>
+
+**Specification**<br>*Why, and how*
+
+The facts, what was discarded and scenarios to test. In the repository.
+
+</div>
+<div>
+
+**Pull request**<br>*What changes*
+
+The specification, tests, code and guides, together. It says `Closes #42`.
+
+</div>
 </div>
 
 None of them needs the conversation to be understood. Without a change in behaviour, there is no specification, and the issue explains itself.
@@ -141,10 +191,10 @@ None of them needs the conversation to be understood. Without a change in behavi
 | Step | What is left |
 |---|---|
 | **1. Issue** | `#42`: people copy the orders by hand every month |
-| **2. Specification** | `openspec/changes/export-orders/`, in the branch of the change |
+| **2. Specification** | `openspec/changes/export-orders/`, in its branch |
 | **3. Test and code** | The test fails first. Then it passes |
 | **4. Pull request** | It archives the specification, and says `Closes #42` |
-| **5. Checks and merge** | The issue is closed. The scenarios join `openspec/specs/` |
+| **5. Merge** | The issue is closed. The scenarios join `openspec/specs/` |
 
 The title of the pull request, such as `feat: export the orders`, gives the next version and its notes.
 
@@ -188,8 +238,8 @@ The developer reviews what matters, and not each line. Something else has to say
 
 # Private data, and a guide for each reader <span class="n">2.4</span> <span class="n">2.5</span>
 
-<div class="grid grid-cols-2 gap-6 mt-4 text-xl leading-snug">
-<div class="border rounded p-4">
+<div class="cards">
+<div>
 
 **What is private does not reach the public repository**
 
@@ -198,7 +248,7 @@ The developer reviews what matters, and not each line. Something else has to say
 - Another one, for secrets
 
 </div>
-<div class="border rounded p-4">
+<div>
 
 **A guide for each reader**
 
@@ -272,7 +322,7 @@ Under the hood, everything is **Docker Compose**. A script joins its commands wi
 
 # Upgrade without stopping the service <span class="n">4.2</span> <span class="n">4.3</span>
 
-A new version is installed while people use the service: without an interruption, or with the shortest one.
+People go on using it: without an interruption, or with the shortest one.
 
 - **One next to the other**: the new container starts, and the old one leaves when the new one works
 - **If the new one fails**, the old one goes on
@@ -293,15 +343,13 @@ A new version is installed while people use the service: without an interruption
 
 # Automatic dependency updates <span class="n">5.1</span> <span class="n">5.2</span>
 
-Each new version goes in one of three lanes:
-
 | Lane | What | Who |
 |---|---|---|
-| Automatic | Patches, and libraries | Nobody, if the checks pass |
-| Agent | New versions of the services, and what the checks reject | The agent reads the notes |
-| Developer | Databases, and what cannot be tested | The developer decides |
+| Automatic | Patches, and libraries | Only the checks |
+| Agent | New versions of the services, and what the checks reject | The agent |
+| Developer | Databases, and what cannot be tested | The developer |
 
-With no session open, an agent with a small model does it at night.
+With no session open, an agent with a small model reads the notes at night.
 
 > It saw that a new version of Python had not reached the published image. The CI was green.
 
@@ -314,8 +362,6 @@ Written down and accepted, not discovered:
 - Nobody reads everything that is merged by itself
 - The notes of a dependency are written by strangers, and an agent reads them
 - What is not tested does not fail: it waits
-
-<br>
 
 As experience grows, some limits are relaxed. Each one is a decision, with its date.
 
@@ -349,16 +395,14 @@ not-used:
   maintenance-branch: Only the last version is supported.
 ```
 
-Your project knows on which version it is based, and what has changed since then.
+Your project knows which version it follows.
 
 ---
-class: text-center
+class: text-center end
 ---
 
 # Help to improve it
 
 Have you used it? Open an issue: what did not work, or what is missing
-
-<br>
 
 [github.com/micaelgallego/dev-with-agents](https://github.com/micaelgallego/dev-with-agents)
