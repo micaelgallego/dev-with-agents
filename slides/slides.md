@@ -1,7 +1,7 @@
 ---
 theme: default
-title: SDLC handbook
-info: How to develop, publish and operate a small web service with a coding agent
+title: How to develop a web service in the coding agents era
+info: An opinionated guide for one developer and a coding agent
 class: text-center
 transition: none
 colorSchema: light
@@ -11,10 +11,7 @@ fonts:
   provider: none
 ---
 
-# SDLC handbook
-
-How to develop, publish and operate a small web service
-when a coding agent does most of the work and a person decides
+# How to develop a web service in the coding agents era
 
 <!-- The slides follow the order of the practices. Each one has its page in the repository, with the steps. -->
 
@@ -40,15 +37,40 @@ One person says what they want, and has it working the same day.
 
 ---
 
-# Write the answers once
+# An opinionated guide
 
-- A project **starts** with them, and spends its time on what makes it different
-- Whoever arrives, a person or an agent, **already knows** how it works
-- What one project learns **reaches the others**
+One development process, in one place, to use as a guide in your projects.
+
+- **It takes a position**: for each problem, one recommended way, with its reason
+- **It is a common framework**: whoever arrives, a person or an agent, already knows how the project works
+- **It is not all or nothing**: there are optional parts, and you can do something in another way
 
 <br>
 
 22 practices, from a real project of some 25 services. Each one says when **not** to use it, and what failed.
+
+---
+
+# For whom: one developer and a coding agent
+
+<div class="grid grid-cols-2 gap-8 mt-6">
+<div class="border rounded p-5">
+
+**Now**
+
+One person, who decides, and one agent, that does most of the work.
+
+</div>
+<div class="border rounded p-5 opacity-60">
+
+**Later, perhaps**
+
+Several developers, each one with their agent. It is not covered yet.
+
+</div>
+</div>
+
+<!-- With several developers there are new questions: who decides, who approves, and how two agents do not get in the way of each other. -->
 
 ---
 
@@ -76,19 +98,56 @@ They talk in a conversation. **The result is always in the repository**, because
 
 ---
 
-# From the issue to the merge
+# Everything is written down
 
-<div class="grid grid-cols-5 gap-3 mt-8 text-center text-lg">
-<div class="border rounded p-4"><b>Issue</b><br>what and why</div>
-<div class="border rounded p-4"><b>Specification</b><br>how it will behave</div>
-<div class="border rounded p-4"><b>Test</b><br>that fails first</div>
-<div class="border rounded p-4"><b>Pull request</b><br>title with its type</div>
-<div class="border rounded p-4"><b>Merge</b><br>by itself</div>
+The conversation is lost. What stays has to explain the result, **and how it was reached**.
+
+| Question | Where is the answer |
+|---|---|
+| What does it do today? | The code, its tests and `openspec/specs/` |
+| Why was it changed, and what was discarded? | `openspec/changes/archive/` |
+| Why do we work in this way? | The log of decisions |
+| What is missing? | The issues |
+
+The reasons are in the **repository**, with the code. Issues only live in GitHub: who has a copy of the code does not see them.
+
+---
+
+# Issue, specification and pull request
+
+<div class="grid grid-cols-3 gap-5 mt-4 text-xl leading-snug">
+<div class="border rounded p-4"><b>Issue</b><br><i>What is missing</i><br><br>The reason, in two sentences, and a link to the specification.<br><br>For the discussion.</div>
+<div class="border rounded p-4"><b>Specification</b><br><i>Why, and how</i><br><br>The facts, what was discarded and scenarios to test.<br><br>In the repository.</div>
+<div class="border rounded p-4"><b>Pull request</b><br><i>What changes</i><br><br>The specification, the tests, the code and the documentation, together.<br><br>It says <code>Closes #42</code>.</div>
 </div>
 
-<br>
+None of them needs the conversation to be understood. Without a change in behaviour, there is no specification, and the issue explains itself.
 
-The title is read by a machine: `feat` and `fix` decide the number of the next version and its notes.
+---
+
+# How a change goes through them
+
+| Step | What is left |
+|---|---|
+| **1. Issue** | `#42`: people copy the orders by hand every month |
+| **2. Specification** | `openspec/changes/export-orders/`, in the branch of the change |
+| **3. Test and code** | The test fails first. Then it passes |
+| **4. Pull request** | It archives the specification, and says `Closes #42` |
+| **5. Checks and merge** | The issue is closed. The scenarios join `openspec/specs/` |
+
+The title of the pull request, such as `feat: export the orders`, gives the next version and its notes.
+
+---
+
+# When a change is large
+
+One issue, one specification with its **design**, and several pull requests.
+
+1. The **first** pull request only adds the specification
+2. **Each step** has its own pull request, with its own small specification
+3. The **last** one archives the large specification, and closes the issue
+
+> What failed: a redesign only had the specification of its first step. The rest was in the conversation.
 
 ---
 
