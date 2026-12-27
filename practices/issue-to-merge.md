@@ -23,7 +23,7 @@ of a version have to be written by hand.
 
 Everything follows the same way, and each step leaves something that a machine can read:
 
-1. **Issue.** What is missing and why. Short: the design is in the [specification](specifications.md).
+1. **Issue.** The reason, and a link to the [specification](specifications.md) if there is one. The details go there: see below.
 2. **Branch**, from the default one, that lives hours: `<issue>-<change>`, such as `42-add-keys-page`.
 3. **Test that fails**, code, and documentation. In the same pull request.
 4. **Pull request**, with a title of [Conventional Commits](https://www.conventionalcommits.org) and `Closes #42`.
@@ -38,6 +38,22 @@ The title is the important part. From it come the number of the next version and
 | `docs`, `test`, `ci`, `refactor`, `chore` | The rest | No |
 
 Write it for who uses the product: `feat: alerts by email or webhook`, and not `feat: add grafana provisioning`.
+
+### Understood without the conversation
+
+The person and the agent decide in a conversation that nobody else reads, and that is lost. What they write is for who was not
+there, and never says "as agreed" or "option 2". Each thing has its place:
+
+| Place | What it has |
+|---|---|
+| [Specification](specifications.md), in the repository | Everything: why, with facts and measures; what changes and what does not; what was discarded, and why; how to know that it is finished |
+| Issue of a task with a specification | The reason, in two sentences, and the link to it. The discussion, and the pull requests |
+| Issue of a task without one, such as documentation or the CI | The reason first, and what is missing. It is understood by itself |
+
+The details are not in the issue because issues only live in GitHub: a person or an agent that has the repository does not see
+them, and nobody reviews them in a pull request.
+
+Before finishing, ask: could a new session, only with this text and its links, do the work and explain why?
 
 ## Options
 
@@ -59,6 +75,7 @@ Write it for who uses the product: `feat: alerts by email or webhook`, and not `
 
 ## How to check it
 
+- [ ] A new session, only with an open issue and its links, can say why it is needed, what was discarded and when it is finished.
 - [ ] A pull request with the title `Update stuff` fails.
 - [ ] `git log --oneline` of the default branch can be read as a list of changes.
 - [ ] A merged pull request has closed its issue, and its branch has disappeared.
@@ -69,6 +86,9 @@ A repository of one person with notes or experiments does not need issues. The t
 
 ## What we learned
 
+- **The reasons of a redesign were only in the conversation.** Its issue said what, and not why. We wrote them in the issue, and it
+  was not their place either: who has the repository does not see it. Now they are in a specification, and
+  [the issue](https://github.com/queve-ai/queve-nano/issues/218) links to it.
 - **Changing the title starts the checks again**, if the workflow listens to `edited`. The previous run is cancelled, and its
   result looks like a failure.
 - **Auto-merge fails if everything has already passed**, with the message *clean status*. Then merge directly.

@@ -34,6 +34,9 @@ With [OpenSpec](https://github.com/Fission-AI/OpenSpec):
 | `openspec/specs/<capability>/spec.md` | How it behaves today |
 | `openspec/changes/archive/` | The changes that are done, with their date |
 
+A change that needs several pull requests has its own specification, with a `design.md`, besides the ones of its steps. A first
+pull request, of type `docs`, adds it. It stays open, and the last one archives it.
+
 ## Options
 
 **`tool`**: `openspec` (recommended), which checks the format and joins the specifications; or `markdown`, the same files by
@@ -70,7 +73,7 @@ reason why they were discarded. The last part is the one that is read most, mont
 
 - [ ] A pull request of type `feat` without an archived change fails.
 - [ ] Each scenario has a test, or the reason why it cannot have one.
-- [ ] `openspec list` has no change of something that is already merged.
+- [ ] `openspec list` only has changes in progress, and none that is already finished.
 
 ## When not to use it
 
@@ -79,6 +82,8 @@ changes.
 
 ## What we learned
 
+- **A redesign in several steps only had the specification of the first one.** The whole design was in an issue, that nobody sees
+  from the repository.
 - **Archiving in another pull request does not work.** It was forgotten, and the specifications were old. In the same one, the
   CI can ask for it.
 - **The person does not read the specification: they read the summary in the conversation.** So the agent explains the design

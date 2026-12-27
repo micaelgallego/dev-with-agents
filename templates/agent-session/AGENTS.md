@@ -16,6 +16,8 @@ The requirements are in [docs/development/requirements.md](docs/development/requ
 
 - Configure before coding: look for the feature in an existing component first.
 - Write the failing test first, and see it fail for the right reason.
+- Write for who has not read your conversation with the maintainer. The reasons, the measures and what was discarded go in the
+  specification, and the issue links to it. Without a specification, the issue is understood by itself.
 - Keep pull requests small. Do not mix unrelated clean-ups.
 - Use the documentation of the pinned version of each component, not memory.
 - Pin versions: images by digest, GitHub Actions by commit.
