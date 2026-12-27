@@ -35,6 +35,8 @@ to do something:
 - **They arrive once a week**, together, and the fixes of vulnerabilities at any moment.
 - **A version waits some days** before it is accepted, in case it is withdrawn or manipulated.
 - **What goes together, changes together**: a server and its client, or a tool and what it configures.
+- **A patch of a database also merges itself**, and the next upgrade stops the service for some seconds, because a database
+  cannot run twice over the same data. Say it in the guide, so that who upgrades chooses the moment.
 
 ## Options
 
