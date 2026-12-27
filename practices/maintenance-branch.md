@@ -51,7 +51,7 @@ the notes need more care, because a patch of an old version is newer than the la
 
 ## How to check it
 
-- [ ] In `0.7.x`, a direct push is rejected.
+- [ ] In `0.7.x`, a direct push is rejected. Before the branch exists, look if the rule includes its name.
 - [ ] The weekly workflow says "nothing to publish" when there is nothing.
 
 ## When not to use it

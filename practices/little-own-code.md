@@ -46,7 +46,7 @@ Look first for a component that already does it, and configure it. Write code on
 ## How to check it
 
 - [ ] Every file of own code is in the record.
-- [ ] The person can say which feature is the most expensive.
+- [ ] 👤 The person can say which feature is the most expensive.
 
 ## When not to use it
 

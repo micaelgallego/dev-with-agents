@@ -62,7 +62,7 @@ This does not find everything. What it does not find is a known risk, in the [lo
 
 - [ ] A pull request that breaks a test cannot be merged, and neither can the bot do it directly.
 - [ ] One that only changes documentation ends in less than two minutes.
-- [ ] The tests pass ten times in a row. A test that sometimes fails is a broken test.
+- [ ] The tests pass ten times in a row on the same commit. A test that sometimes fails is a broken test.
 
 ## When not to use it
 

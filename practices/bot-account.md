@@ -97,7 +97,9 @@ enough: the pull requests that it opens do not start other workflows without an 
 
 - [ ] `gh api repos/<owner>/<repository> --jq .permissions`, with the session of the bot, says `"admin": false`.
 - [ ] A direct push of the bot to the default branch is rejected.
-- [ ] In `git log --format='%an <%ae>'`, no commit of the agent has the address of a person.
+- [ ] No commit of the agent has the address of a person. Look at the ones of a pull request, because a squash merge hides them:
+  `gh api repos/<owner>/<repository>/pulls/<number>/commits --jq '.[].commit.author.email'`.
+- [ ] 👤 The list of exceptions of the rule is empty. The session of the bot cannot see it.
 - [ ] What a workflow does with the token appears with the name of the bot.
 
 ## When not to use it

@@ -46,7 +46,7 @@ The tone: short sentences, what to do before why, and tables only for facts. A s
 
 ## How to check it
 
-- [ ] Somebody who has never seen the project installs it only with the page.
+- [ ] 👤 Somebody who has never seen the project installs it only with the page.
 - [ ] The link of the README goes to the tag of the last version.
 
 ## When not to use it

@@ -51,7 +51,7 @@ a public demo with fixed data that is created again each night.
 
 ## How to check it
 
-- [ ] A person who does not know the project sees it working in less than ten minutes.
+- [ ] 👤 A person who does not know the project sees it working in less than ten minutes.
 - [ ] A trial cannot listen on a public address, even if it is asked.
 
 ## When not to use it
