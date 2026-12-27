@@ -1,0 +1,13 @@
+{
+  "name": "sdlc-handbook-slides",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "slidev",
+    "build": "slidev build --base /sdlc-handbook/"
+  },
+  "dependencies": {
+    "@slidev/cli": "53.5.2",
+    "@slidev/theme-default": "0.25.0"
+  }
+}

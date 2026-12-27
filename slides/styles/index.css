@@ -1,0 +1,62 @@
+:root {
+  --accent: #0f766e;
+  --slidev-theme-primary: var(--accent);
+}
+
+.slidev-layout {
+  font-size: 1.45rem;
+  line-height: 1.5;
+  padding: 2.5rem 3.5rem;
+  border-top: 0.5rem solid var(--accent);
+}
+
+.slidev-layout h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 1.4rem;
+}
+
+.slidev-layout h1 + p {
+  opacity: 0.75;
+  font-size: 1.45rem;
+}
+
+.slidev-layout li {
+  line-height: 1.5;
+  margin-bottom: 0.45rem;
+}
+
+.slidev-layout strong {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.slidev-layout table {
+  font-size: 1.25rem;
+}
+
+.slidev-layout th {
+  font-weight: 700;
+}
+
+.slidev-layout td,
+.slidev-layout th {
+  padding: 0.5rem 0.7rem;
+}
+
+.slidev-layout blockquote {
+  border-left: 0.3rem solid var(--accent);
+  font-size: 1.25rem;
+  margin-top: 1.4rem;
+  padding: 0.7rem 1rem;
+}
+
+.slidev-layout pre.slidev-code {
+  font-size: 1.05rem !important;
+  line-height: 1.5 !important;
+}
+
+.slidev-layout.cover h1 {
+  color: var(--accent);
+  font-size: 4.5rem;
+}

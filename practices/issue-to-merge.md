@@ -47,7 +47,8 @@ Write it for who uses the product: `feat: alerts by email or webhook`, and not `
 
 ## How
 
-1. 👤 In the settings of the repository: allow only squash merging, with the title of the pull request as its message; allow
+1. 👤 In the settings of the repository: allow only squash merging, with the title and the description of the pull
+   request as its message (what to do to upgrade is in the description, and reaches the notes); allow
    auto-merge; delete the branches when they are merged.
 2. Write `CONTRIBUTING.md` with the process and one complete example with commands. An agent follows an example better than a
    description.

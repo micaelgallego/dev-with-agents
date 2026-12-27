@@ -40,7 +40,8 @@ They are two files, and **a test compares them**: the same services, with the sa
 1. Write the file of the release by hand. A generator of the second one from the first is more code than the repetition.
 2. When publishing, put the configuration files inside it and the number of the version in the images.
 3. Test that no path of the repository is left in it, and that no service of development is there.
-4. In development, publish the ports only on `127.0.0.1`. Docker goes over the firewall of the machine.
+4. Give another `name:` to each file. With the same one, they share containers and data in the same machine.
+5. In development, publish the ports only on `127.0.0.1`. Docker goes over the firewall of the machine.
 
 ## How to check it
 

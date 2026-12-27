@@ -5,8 +5,8 @@ experience: used
 options:
   tool: [openspec, markdown]
   scope: [behaviour, everything]
-requires: [issue-to-merge]
-related: [checks-instead-of-review]
+requires: [issue-to-merge, checks-instead-of-review]
+related: [decision-log]
 ask:
   - Where are the requirements now, and who decides them?
   - Does the project already exist? Only what changes is specified, and not everything that there is
@@ -43,7 +43,9 @@ hand, if you do not want another tool.
 
 ## How
 
-1. Install it, with its skills for the agent: `npm install -g @fission-ai/openspec`, and `openspec init`.
+1. Install it, with its skills for the agent: `npm install -g @fission-ai/openspec`, and
+   `openspec init --tools claude --scope project`. Without the scope, it writes the skills in the home directory of the user.
+   Commit the ones of the project.
 2. Write the context in `openspec/config.yaml`: purpose, components, limits and conventions. It reaches every change.
 3. Write the requirements in one page, each one with an identifier, such as `KEY-03`, and a priority. The changes cite them.
 4. For each change:
@@ -53,6 +55,7 @@ hand, if you do not want another tool.
    openspec validate --all --strict
    # the test that fails, the code, the documentation
    openspec archive add-keys-page --yes   # in the same pull request
+   openspec validate --all --strict       # again: a new capability needs a Purpose, that you write now
    ```
 
 5. In the CI, `openspec validate --all --strict`, and a check that rejects code without its archived change. The types of

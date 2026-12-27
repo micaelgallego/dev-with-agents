@@ -1,0 +1,180 @@
+name: CI
+
+# This workflow always starts: with `paths-ignore`, the required `ci-ok` check
+# would stay pending forever. Expensive jobs are skipped with `if:` instead.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+  push:
+    # Of the practice maintenance-branch: the ones such as 0.7.x. Without it, only main.
+    branches: [main, "[0-9]+.[0-9]+.x"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+
+jobs:
+  changes:
+    name: Changed files
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      code: ${{ steps.classify.outputs.code }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - id: classify
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          set -o pipefail
+          range=("$BASE...HEAD")
+          # The first push of a branch has no previous commit: everything has changed.
+          git cat-file -e "$BASE^{commit}" || range=("$(git hash-object -t tree /dev/null)" HEAD)
+          git diff --name-only --no-renames -z "${range[@]}" \
+            | python3 scripts/classify_changes.py | tee -a "$GITHUB_OUTPUT"
+
+  # Of the practice issue-to-merge. Without it, remove this job, also from ci-ok.
+  pr-title:
+    name: Pull request title
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: python3 scripts/check_pr_title.py
+
+  # Of the practice public-and-private. Without it, remove this job, also from ci-ok.
+  content:
+    name: Content
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      CONTENT_BLOCKLIST: ${{ secrets.CONTENT_BLOCKLIST }}
+      # Secrets are not available to pull requests from forks or Dependabot. Those
+      # are checked by a maintainer before merging, and again here on `main`.
+      REQUIRE: >-
+        ${{ !github.event.pull_request.head.repo.fork
+            && github.actor != 'dependabot[bot]' && 'yes' || '' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Files
+        run: python3 scripts/check_content.py ${REQUIRE:+--require}
+      - name: Pull request title, description and branch
+        if: github.event_name == 'pull_request'
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+          PR_BRANCH: ${{ github.head_ref }}
+        run: python3 scripts/check_content.py ${REQUIRE:+--require} --env PR_TITLE --env PR_BODY --env PR_BRANCH
+
+  workflows:
+    name: Workflows
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: >-
+          docker run --rm -v "$PWD:/repo:ro" -w /repo
+          rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667
+
+  secrets:
+    name: Secrets
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: >-
+          docker run --rm -v "$PWD:/repo:ro"
+          ghcr.io/gitleaks/gitleaks:v8.30.1@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f
+          git --redact --no-banner /repo
+
+  markdown:
+    name: Markdown and links
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: npx --yes markdownlint-cli2@0.25.0 "**/*.md"
+      - if: always()
+        run: >-
+          docker run --rm -v "$PWD:/repo:ro" -w /repo
+          lycheeverse/lychee:0.24.2@sha256:e2d19e57cf6ab037026f20b8e449a1f30d9d7f81eef4194763aab2eab20bd28d
+          --no-progress "**/*.md"
+
+  # Of the practice specifications. Without it, remove this job, also from ci-ok.
+  openspec:
+    name: OpenSpec
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: npx --yes @fission-ai/openspec@2.4.2 validate --all --strict --no-interactive
+        env:
+          OPENSPEC_TELEMETRY: "0"
+      - name: Code comes with its archived change
+        if: github.event_name == 'pull_request'
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          set -o pipefail
+          git diff --name-only --no-renames -z "$BASE...HEAD" | python3 scripts/check_openspec_change.py
+
+  # From here on, jobs that are skipped when only documentation changes.
+  tests:
+    name: Tests
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # ADAPT: the style, the quick tests and, in other jobs, the ones that start the whole system.
+      - run: ./run-the-tests
+
+  # The only check required by the branch rules.
+  ci-ok:
+    name: ci-ok
+    if: always()
+    needs:
+      - changes
+      - pr-title
+      - content
+      - workflows
+      - secrets
+      - markdown
+      - openspec
+      - tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - env:
+          FAILED: ${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') }}
+          RESULTS: ${{ toJSON(needs.*.result) }}
+        run: |
+          echo "$RESULTS"
+          test "$FAILED" = false

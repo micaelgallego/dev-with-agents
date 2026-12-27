@@ -1,3 +1,7 @@
 config:
   MD013: false # the tables have long lines
   MD060: false # style of the columns
+gitignore: true
+ignores:
+  - slides/** # each slide has its title
+  - templates/*/** # with marks to fill in

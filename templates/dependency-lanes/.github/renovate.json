@@ -1,0 +1,67 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "ADAPT: the packages of each lane. The last rule that matches wins.",
+  "extends": ["config:recommended", "helpers:pinGitHubActionDigests", "docker:pinDigests", ":semanticCommits"],
+  "timezone": "Etc/UTC",
+  "schedule": ["* 0-5 * * 1"],
+  "prHourlyLimit": 0,
+  "prConcurrentLimit": 0,
+  "minimumReleaseAge": "5 days",
+  "semanticCommitType": "chore",
+  "semanticCommitScope": "deps",
+  "labels": ["dependencies", "lane: agent"],
+  "vulnerabilityAlerts": { "enabled": true, "labels": ["dependencies", "security", "lane: agent"] },
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Images and programs inside the commands of the workflows",
+      "managerFilePatterns": [".github/workflows/*.yml"],
+      "matchStrings": [
+        "\\n +(?<depName>[a-z0-9.-]+(?:/[a-z0-9.-]+)+):(?<currentValue>[\\w.-]+)@(?<currentDigest>sha256:[a-f0-9]{64})"
+      ],
+      "datasourceTemplate": "docker"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": [".github/workflows/*.yml"],
+      "matchStrings": ["npx --yes (?<depName>@?[a-z0-9/-]+)@(?<currentValue>[\\d.]+)"],
+      "datasourceTemplate": "npm"
+    }
+  ],
+  "packageRules": [
+    { "description": "Its version is the one of each release", "matchPackageNames": ["__IMAGE__"], "enabled": false },
+    {
+      "description": "What reaches who installs it is a fix, so that it is in the notes",
+      "matchFileNames": ["compose.release.yaml", "Dockerfile"],
+      "semanticCommitType": "fix"
+    },
+    {
+      "description": "Automatic lane: patches of everything, and minor versions of what is not a service",
+      "matchUpdateTypes": ["patch", "digest", "pin", "pinDigest"],
+      "groupName": "patches",
+      "automerge": true,
+      "labels": ["dependencies", "lane: automatic"]
+    },
+    {
+      "matchManagers": ["github-actions", "custom.regex"],
+      "matchUpdateTypes": ["minor"],
+      "groupName": "tools",
+      "automerge": true,
+      "labels": ["dependencies", "lane: automatic"]
+    },
+    {
+      "description": "These registries do not say when an image was published: Monday to Saturday in place of 5 days",
+      "matchPackageNames": ["ghcr.io/**", "quay.io/**"],
+      "minimumReleaseAge": null,
+      "groupName": null,
+      "platformAutomerge": false,
+      "automergeSchedule": ["* * * * 6"]
+    },
+    {
+      "description": "Maintainer lane: another major version of a database",
+      "matchPackageNames": ["postgres", "redis", "mysql", "mariadb", "mongo"],
+      "matchUpdateTypes": ["major"],
+      "labels": ["dependencies", "lane: maintainer"]
+    }
+  ]
+}

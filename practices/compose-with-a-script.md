@@ -45,8 +45,9 @@ Everything runs with Docker Compose, and **one script** does what has several st
    images, and nothing is missing in the other machine.
 3. Give a health check to each service, and start with `--wait`: the script ends when it works, or says what does not.
 4. Leave a place for the changes of who deploys it: a `compose.override.yaml` that no upgrade touches.
-5. Before anything that deletes data, ask to write a word.
-6. Test the script in the CI as a person uses it: in an empty directory, installing, changing, upgrading and removing.
+5. Do not let two commands work at the same time: a directory that is created at the beginning is enough as a lock.
+6. Before anything that deletes data, ask to write a word.
+7. Test the script in the CI as a person uses it: in an empty directory, installing, changing, upgrading and removing.
 
 ## How to check it
 
