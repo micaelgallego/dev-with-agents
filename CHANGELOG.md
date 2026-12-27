@@ -1,6 +1,6 @@
 # Changes
 
-## Unreleased: 0.1.0
+## 0.1.0 (2026-12-27)
 
 - The first 22 practices.
 - `sdlc-handbook.yaml`: what a project uses, with its options.
