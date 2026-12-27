@@ -52,8 +52,10 @@ write access to a third party.
 2. Before choosing a tool, run it without changing anything and compare what it finds with what there is:
 
    ```bash
-   docker run --rm --volume "$PWD:/repo" --workdir /repo ghcr.io/renovatebot/renovate --platform=local --dry-run=lookup
+   docker run --rm --volume "$PWD:/repo" --workdir /repo ghcr.io/renovatebot/renovate --platform=local --dry-run=extract
    ```
+
+   It only looks at the files that Git already has.
 
 3. Write the lanes in its configuration. The last rule that matches wins, so the exceptions go at the end.
 4. 👤 Create the token of the bot, and save it as a secret. Turn on *Dependabot alerts*, which says which versions have

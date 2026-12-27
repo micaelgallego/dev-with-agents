@@ -32,7 +32,8 @@ git switch --create 42-export-orders
 openspec new change export-orders            # then write the proposal, the scenarios and the tasks
 openspec validate --all --strict
 # the test that fails, the code, the documentation
-openspec archive export-orders --yes
+openspec archive export-orders --yes        # then write the Purpose of a new capability
+openspec validate --all --strict
 git add --all && git commit --message "feat: export the orders"
 git push --set-upstream origin HEAD
 gh pr create --title "feat: export the orders" --body "Closes #42"

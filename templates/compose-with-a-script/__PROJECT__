@@ -3,9 +3,11 @@
 # Compose file (compose.yaml) are written next to it. It only needs Docker.
 set -euo pipefail
 
-version=${VERSION:-0.0.0} # x-release-please-version
+version=${INSTALL_VERSION:-0.0.0} # x-release-please-version
 image=__IMAGE__
 directory=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+# ADAPT: the command of the image that writes .env: see the practice configuration.
+init=(python -m __PROJECT__ init)
 # ADAPT: the services that can run twice at the same time, in the order in which they need each other.
 twice=(app)
 
@@ -13,8 +15,8 @@ usage() {
   cat <<'TEXT'
 Usage: ./__PROJECT__ <command>
 
-  install              Write the options and the secrets, and start it
-  start                Start it, or apply a change in .env
+  install [NAME=value] Write the options and the secrets, and start it. The options are in .env
+  start [NAME=value]   Start it, or apply a change in .env
   stop                 Stop it, without deleting anything
   status, logs         What runs, and what it says
   backup               Copy the data, the options and the version
@@ -44,22 +46,51 @@ confirm() {
   [ "$answer" = yes ] || fail "Nothing has changed."
 }
 
-# The image has the Compose file of its version. ADAPT: also the command that checks the options.
-write_compose() {
-  docker run --rm --entrypoint cat "$image:$1" /release/compose.yaml > "$directory/compose.yaml.new"
-  mv "$directory/compose.yaml.new" "$directory/compose.yaml"
+# Two at the same time would mix their steps, and their copies.
+lock() {
+  mkdir "$directory/.lock" 2> /dev/null \
+    || fail "Another command is working. If it is not true, remove $directory/.lock"
+  trap 'rmdir "$directory/.lock"' EXIT
+}
+
+installed_version() {
+  sed -n "s|^ *image: $image:||p" "$directory/compose.yaml"
+}
+
+# Take the Compose file from the image of a version, and complete .env with its options. If something is
+# wrong, nothing changes.
+write_files() {
+  local version=$1 old=/dev/null
+  shift
+  [ ! -f "$directory/.env" ] || old="$directory/.env"
+  (
+    umask 077
+    trap 'rm -f "$directory/.env.new" "$directory/compose.yaml.new"' EXIT
+    docker run --rm "$image:$version" cat /release/compose.yaml > "$directory/compose.yaml.new" \
+      && docker run --rm --interactive "$image:$version" "${init[@]}" "$@" < "$old" > "$directory/.env.new" \
+      && docker compose --project-directory "$directory" --file "$directory/compose.yaml.new" \
+        --env-file "$directory/.env.new" config --quiet \
+      && mv "$directory/.env.new" "$directory/.env" \
+      && mv "$directory/compose.yaml.new" "$directory/compose.yaml"
+  ) || fail "Nothing has changed."
 }
 
 # The new container starts next to the old one. If it does not work, the old one goes on.
 replace() {
-  local service=$1 old
+  local service=$1 old new
   old=$(compose ps --quiet "$service")
   case $old in "" | *$'\n'*) return ;; esac
   [ "$(docker inspect --format '{{index .Config.Labels "com.docker.compose.config-hash"}}' "$old")" \
     != "$(compose config --hash "$service" | cut -d ' ' -f 2)" ] || return 0
   echo "Replacing $service."
   if ! compose up --detach --wait --wait-timeout 300 --no-deps --no-recreate --scale "$service=2" "$service"; then
-    compose ps --all --quiet "$service" | grep -vxF "$old" | xargs docker rm --force > /dev/null
+    for new in $(compose ps --all --quiet "$service"); do
+      [ "$new" != "$old" ] || continue
+      docker logs --tail 20 "$new" >&2
+      docker rm --force "$new" > /dev/null
+    done
+    # Without this, the next start would try the new version again.
+    [ -z "$copy" ] || cp "$copy/.env" "$copy/compose.yaml" "$directory/"
     fail "The new $service does not work, so the previous one goes on."
   fi
   docker stop --time 60 "$old" > /dev/null
@@ -68,7 +99,6 @@ replace() {
 
 start() {
   local service
-  compose config --quiet || fail "Something is wrong in .env. Nothing has changed."
   for service in "${twice[@]}"; do replace "$service"; done
   compose up --detach --wait --remove-orphans
   echo "Ready."
@@ -76,51 +106,47 @@ start() {
 
 install() {
   [ ! -f "$directory/.env" ] || fail "It is already installed. To change the options, edit .env and run: ./__PROJECT__ start"
-  write_compose "$version"
-  # ADAPT: the options, each one with its explanation, and the secrets.
-  (
-    umask 077
-    cat > "$directory/.env" <<TEXT
-# Options. After a change, run: ./__PROJECT__ start
-# Address where it listens. 0.0.0.0 is every network of the machine.
-BIND_ADDRESS=127.0.0.1
-HTTP_PORT=8080
-
-# Secrets, generated for this installation. Keep a copy of this file.
-SECRET_KEY=$(od -An -N32 -tx1 /dev/urandom | tr -d ' \n')
-TEXT
-  )
+  write_files "$version" "$@"
   start
 }
 
+# `copy` is global: if an upgrade fails, the files are taken from there.
 backup() {
-  local copy
   copy="$directory/backups/$(date -u +%Y%m%dT%H%M%SZ)"
   (
     umask 077
     mkdir -p "$copy.part"
     cp "$directory/.env" "$directory/compose.yaml" "$copy.part/"
-    # ADAPT: the data, with the tool of each database. For PostgreSQL:
-    # compose exec -T postgres pg_dumpall --username postgres --clean --if-exists > "$copy.part/postgres.sql"
+    # ADAPT: the data, with the tool of each database.
+    compose exec -T postgres pg_dump --username postgres --create --clean --if-exists __PROJECT__ > "$copy.part/postgres.sql"
   )
   mv "$copy.part" "$copy" # With its name, it is complete.
   echo "Copied in $copy"
 }
 
+# It also works in an empty directory, with a copy of another machine.
 restore() {
-  local copy=${1:-}
-  [ -f "$copy/compose.yaml" ] || fail "That is not a copy: '$copy'"
+  local from=${1:-}
+  [ -f "$from/compose.yaml" ] && [ -f "$from/.env" ] || fail "That is not a copy: '$from'"
+  # ADAPT: how to know that the copy of the data is complete, and how to restore it.
+  grep -q '^-- PostgreSQL database dump complete' "$from/postgres.sql" || fail "The copy is damaged: '$from'"
   confirm "What was written after the copy will be lost."
-  compose down
-  cp "$copy/.env" "$copy/compose.yaml" "$directory/"
-  # ADAPT: the data, before starting the rest.
+  cp "$from/.env" "$from/compose.yaml" "$directory/"
+  compose down --remove-orphans
+  compose up --detach --wait postgres
+  compose exec -T postgres psql --username postgres --quiet --set ON_ERROR_STOP=1 < "$from/postgres.sql" > /dev/null
   start
 }
 
 upgrade() {
+  local to=${1:-$version} now
+  now=$(installed_version)
+  [ $# -gt 0 ] || [ "$(printf '%s\n' "$now" "$to" | sort --version-sort | tail -1)" = "$to" ] \
+    || fail "This script is of $to, and $now is installed. Download the one of the new version."
   backup
-  write_compose "${1:-$version}"
+  write_files "$to"
   start
+  echo "Now it is $to."
 }
 
 uninstall() {
@@ -128,6 +154,7 @@ uninstall() {
     confirm "All the data will be deleted."
     compose down --volumes --remove-orphans
     rm -f "$directory/.env" "$directory/compose.yaml"
+    echo "The copies are still in $directory/backups, with their secrets."
   else
     compose down --remove-orphans
     echo "The data and the options are still here. To start it again: ./__PROJECT__ start"
@@ -135,13 +162,16 @@ uninstall() {
 }
 
 command=${1:-}
+copy=
 [ $# -eq 0 ] || shift
+case $command in install | start | stop | backup | restore | upgrade | uninstall) lock ;; esac
 case $command in
-  install) install ;;
-  start | backup) needs_installation && "$command" ;;
-  restore | upgrade | uninstall) needs_installation && "$command" "$@" ;;
+  install | restore) "$command" "$@" ;;
+  start) needs_installation && write_files "$(installed_version)" "$@" && start ;;
+  backup) needs_installation && backup ;;
+  upgrade | uninstall) needs_installation && "$command" "$@" ;;
   stop) needs_installation && compose stop ;;
-  status) needs_installation && compose ps "$@" ;;
+  status) needs_installation && echo "Version $(installed_version)" && compose ps "$@" ;;
   logs) needs_installation && compose logs "$@" ;;
   *) usage ;;
 esac

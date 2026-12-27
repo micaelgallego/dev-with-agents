@@ -4,7 +4,7 @@ since: 0.1.0
 experience: used
 options:
   listening: [loopback, network]
-requires: []
+requires: [compose-with-a-script]
 related: [dependency-lanes, development-and-release]
 ask:
   - Which addresses have to be reached from outside?
@@ -34,7 +34,7 @@ security_opt: [no-new-privileges:true]
   `ssh -L`.
 - **Nobody has the socket of Docker.** Who has it controls the machine.
 - **The files of the machine are not mounted**, except the few that are needed, and to read.
-- **A test looks at the Compose file**, and fails with a port on every network or an image without digest.
+- **A test looks at the Compose file**, and fails with a port on every network or an image without digest, except your own.
 
 ## Options
 
@@ -46,6 +46,9 @@ security_opt: [no-new-privileges:true]
 2. Look for another way before giving the socket: many tools that ask for it only want to know which containers there are.
 3. If somebody really needs it, put a filter in the middle that only lets some requests through.
 4. Let the agent [update the versions](dependency-lanes.md): a fixed image that nobody updates is worse than `latest`.
+
+With PostgreSQL, `cap_drop: [ALL]` only works with `user: postgres`: if it starts as root, it needs capabilities to change its
+user. There is an example in the [template](../templates/compose-with-a-script/compose.release.yaml).
 
 ## How to check it
 

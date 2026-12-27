@@ -53,9 +53,15 @@ much more to maintain.
    `docker compose config --hash`.
 3. Look at how each component stops: if it finishes its answers, how long it waits, and if it accepts connections before it is
    ready. All of them have an option for that.
+   In your own code: when it is told to stop, it answers who has already connected, and then it closes. With connections that
+   are reused, close the idle ones, or the old container waits until the limit.
 4. **A change in the database has to work with the previous version**, which goes on for some minutes: add, and do not remove.
 5. Replace the entry alone, at the end.
-6. Test it with people: during the upgrade, ask each part twice a second, and keep a long answer open.
+6. Test it with people: during the upgrade, ask each part many times a second, and keep a long answer
+   open. Twice a second is too little: in a test, it found nothing where 20 found a lost request in each upgrade.
+
+7. If the new one does not start, show its last logs before removing it, and put back the files of the previous version. If not,
+   the next start tries the broken one again.
 
 ## How to check it
 

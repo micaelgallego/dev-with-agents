@@ -11,9 +11,12 @@ come from a real project, without what was only of it.
 | `__BOT_NAME__`, `__BOT_EMAIL__` | The identity of the bot in Git |
 | `__MAINTAINER__` | The GitHub user of the person who decides |
 | `__PURPOSE__` | One sentence: what it is and for whom |
-| `ADAPT:` | Something that depends on the project. Read it, change it and remove the mark |
+| `ADAPT` | Something that depends on the project. Read it, change it and remove the mark |
 
-After copying, `grep -rnE '__[A-Z_]+__|ADAPT:' .` in the project finds what is left. The versions of the images and the
+After copying, `grep -rnE '__[A-Z_]+__|ADAPT' .` in the project finds what is left. The versions of the images and the
 actions are the ones of when the template was written: [`dependency-lanes`](../practices/dependency-lanes.md) updates them.
+
+Some files are of a practice that you may not use: a comment says which one. In the middle of a set up, a link or a job can
+name a file of a later practice. The checks are only right at the end.
 
 The practices without a directory here have no common files: they are applied with their text.

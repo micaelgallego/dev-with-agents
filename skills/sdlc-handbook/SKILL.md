@@ -32,14 +32,15 @@ Talk in the language of the user. Write in the repository in the language of the
 4. After the user says yes, write `sdlc-handbook.yaml`, and apply the practices one by one, in the order of the index. For each:
    1. Read it whole.
    2. Copy its templates, with the same paths. Do not overwrite a file that exists: join them.
-   3. Fill in the marks. An `ADAPT:` that you cannot resolve is a question, and not something to invent.
+   3. Fill in the marks. An `ADAPT` that you cannot resolve is a question, and not something to invent.
    4. Go through *How to check it*. Run what can be run.
-   5. Commit it apart. Once `issue-to-merge` is applied, with its own pull request.
+   5. Commit it apart.
 5. The steps with 👤 are of the user: accounts, credentials, and rules of the repository. Join them in one list at the end, in
    order, with the exact address and what to press. Never ask for a secret in the conversation: say where to save it.
 6. Finish with what works, what waits for the user, and what has not been checked.
 
-Before the repository has the rules of its branch, the first commits can go directly. After that, never.
+In a new repository, these commits go directly to its default branch, because its rules do not exist yet, and its checks are
+only right after the last practice. In one that already has rules, or people who use it, each practice has its own pull request.
 
 ## Audit
 

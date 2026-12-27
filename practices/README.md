@@ -28,8 +28,8 @@ They are in the order in which a new project applies them. You can stop after an
 
 | Practice | What it is | Experience |
 |---|---|---|
-| [`safe-containers`](safe-containers.md) | Images fixed by digest, without privileges, and nothing listening by accident | Used |
 | [`compose-with-a-script`](compose-with-a-script.md) | Docker Compose, and one script that installs, operates and upgrades it | Used |
+| [`safe-containers`](safe-containers.md) | Images fixed by digest, without privileges, and nothing listening by accident | Used |
 | [`configuration`](configuration.md) | Options for people, generated secrets, and checks before anything changes | Used |
 | [`development-and-release`](development-and-release.md) | A Compose file to develop and another one to publish, that cannot drift apart | Used |
 | [`trial-and-production`](trial-and-production.md) | A trial with examples in minutes, and a production deployment | Started |
