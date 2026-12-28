@@ -84,8 +84,9 @@ If nobody uses it at night, a minute of interruption costs less than this.
 
 - **No request failed, and some waited 2 seconds.** The entry tried first the address of the container that had just left, and
   Go waits at least 2 seconds before trying the next one. In a small test service it happened in each of 4 replacements, to 1 to 3
-  requests of some 470. Trying again soon, the slowest one was of 0.8 seconds. Measure also how long each one waits, and not
-  only the failures.
+  requests of some 470. Trying again soon, the slowest one was of 0.8 seconds. In queve-nano it did not happen in 9, with the
+  same version of Caddy, and the reason of the difference is not known. Measure also how long each request waits, and not only
+  the failures.
 - **The first test passed, and it was not enough.** It asked for pages. Signing in and writing in the chat failed, for three
   different reasons.
 - **The entry reuses connections.** It went on sending messages to the container that was leaving. A new connection for each
