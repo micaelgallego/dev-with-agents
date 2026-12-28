@@ -38,8 +38,8 @@ a new version every hour.
 ## How
 
 1. 👤 Create the account and the token of the place where it is published, and save it as a secret.
-   In the settings of the repository, in *Actions*, allow GitHub Actions to create pull requests. With ghcr.io, the first image
-   is private: make its package public.
+   In the settings of the repository, in *Actions*, allow GitHub Actions to create pull requests. With ghcr.io, look if
+   the first image can be downloaded without a session. If not, make its package public.
 2. Write the workflow: at each push to the default branch, publish `edge`, and update the pull request of the version. When
    that is merged, build the images with the number, and `latest`.
 3. Fix in the code which files have the version inside, and let the tool change them.

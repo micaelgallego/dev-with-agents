@@ -85,7 +85,7 @@ jobs:
       version: ${{ steps.release.outputs.version }}
       sha: ${{ steps.release.outputs.sha }}
     steps:
-      # CI waits for approval on the pull request that this opens: see CONTRIBUTING.md.
+      # CI waits for approval on the pull request that this opens: see docs/development/releases.md.
       - id: release
         uses: googleapis/release-please-action@27f1e904f8f8f51ba798e71484ab92895a74d0dc # v5.0.4
         with:

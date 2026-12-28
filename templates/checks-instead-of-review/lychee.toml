@@ -1,0 +1,14 @@
+# The check of the links, with lychee.
+max_retries = 3
+retry_wait_time = 5
+timeout = 20
+# 429: the site answers, and asks to wait.
+accept = ["200..=299", "429"]
+# The addresses of a service that only runs in the machine of who installs it.
+exclude_loopback = true
+exclude = [
+  # The tag of a version does not exist until its pull request is merged.
+  "^https://github\\.com/__OWNER__/__PROJECT__/(tree|blob|releases/download)/v",
+]
+# CHANGELOG.md is generated, and compares with a tag that does not exist yet.
+exclude_path = ["CHANGELOG.md", ".agents", ".claude"]

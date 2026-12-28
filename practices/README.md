@@ -53,7 +53,7 @@ a new one goes at the end of its group. In the files, use the identifier.
 |---|---|---|---|
 | 5.1 | [`dependency-lanes`](dependency-lanes.md) | New versions of the dependencies: what merges itself, what the agent reviews and what a person decides | Started |
 | 5.2 | [`unattended-review`](unattended-review.md) | An agent in the CI for when no session is open, with limits and its known risks | Started |
-| 5.3 | [`maintenance-branch`](maintenance-branch.md) | The patches of a version while the next one is developed | Designed |
+| 5.3 | [`maintenance-branch`](maintenance-branch.md) | The patches of a version while the next one is developed | Started |
 
 ## How a practice is written
 
