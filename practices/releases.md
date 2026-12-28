@@ -41,7 +41,8 @@ a new version every hour.
    In the settings of the repository, in *Actions*, allow GitHub Actions to create pull requests. With ghcr.io, look if
    the first image can be downloaded without a session. If not, make its package public.
 2. Write the workflow: at each push to the default branch, publish `edge`, and update the pull request of the version. When
-   that is merged, build the images with the number, and `latest`.
+   that is merged, build the images with the number, and `latest`. If the documentation is a
+   [site](documentation-by-reader.md), publish it after them.
 3. Fix in the code which files have the version inside, and let the tool change them.
 4. The checks of that pull request wait for an approval, because GitHub Actions opens it. Approve them only when it is going
    to be published: it changes at each merge.
