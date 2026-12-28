@@ -61,7 +61,8 @@ much more to maintain.
    In your own code: when it is told to stop, it answers who has already connected, and then it closes. With connections that
    are reused, close the idle ones, or the old container waits until the limit.
 4. **A change in the database has to work with the previous version**, which goes on for some minutes: add, and do not remove.
-5. Replace the entry alone, at the end.
+5. Replace the entry alone, at the end. Make it try again soon when it cannot connect: while a container is replaced, its name
+   has two addresses, and one of them may have left. With Caddy, `lb_try_duration` and a `dial_timeout` of half a second.
 6. Test it with people: during the upgrade, ask each part many times a second, and keep a long answer
    open. Twice a second is too little: in a small test service, it found nothing where 20 found a lost request in
    each upgrade. The fault was of the service, that closed badly (step 3), and not of the replacement.
@@ -81,6 +82,11 @@ If nobody uses it at night, a minute of interruption costs less than this.
 
 ## What we learned
 
+- **No request failed, and some waited 2 seconds.** The entry tried first the address of the container that had just left, and
+  Go waits at least 2 seconds before trying the next one. In a small test service it happened in each of 4 replacements, to 1 to 3
+  requests of some 470. Trying again soon, the slowest one was of 0.8 seconds. In queve-nano it did not happen in 9, with the
+  same version of Caddy, and the reason of the difference is not known. Measure also how long each request waits, and not only
+  the failures.
 - **The first test passed, and it was not enough.** It asked for pages. Signing in and writing in the chat failed, for three
   different reasons.
 - **The entry reuses connections.** It went on sending messages to the container that was leaving. A new connection for each

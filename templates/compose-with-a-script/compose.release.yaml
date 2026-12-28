@@ -41,7 +41,18 @@ services:
     image: caddy:2.11.9-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
     cap_add: [NET_BIND_SERVICE]
     tmpfs: [/config, /data]
-    command: caddy reverse-proxy --from :80 --to app:8080
+    command: [sh, -c, 'printf %s "$$CADDYFILE" | caddy run --config - --adapter caddyfile']
+    # While a container is replaced, its name has two addresses. If the first one has left, ask again soon.
+    environment:
+      CADDYFILE: |
+        :80 {
+          reverse_proxy app:8080 {
+            lb_try_duration 5s
+            transport http {
+              dial_timeout 500ms
+            }
+          }
+        }
     healthcheck:
       test: [CMD, wget, -q, -O, /dev/null, "http://127.0.0.1:80/healthz"]
       interval: 5s

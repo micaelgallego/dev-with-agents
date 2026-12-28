@@ -10,7 +10,7 @@ related: [specifications, decision-log, upgrade-without-interruptions, dependenc
 ask:
   - Can the whole system start in a machine of the CI? How much memory does it need?
   - What would be the worst thing that could be merged without anybody seeing it?
-creates: [.github/workflows/ci.yml, tests/]
+creates: [.github/workflows/ci.yml, lychee.toml, tests/]
 ---
 
 # 2.3 Checks in place of a review
@@ -74,6 +74,9 @@ Without tests of the real use, ask for the approval of a person: `merge: manual`
 
 ## What we learned
 
+- **The check of the links stopped the second version.** The notes of a version link to its tag, that does not exist until it is
+  merged. The first version has no such link, so it was not seen until the second one. The addresses of the machine itself fail
+  too. The template `lychee.toml` leaves both out.
 - **The tests of real use find what the others do not.** Asking for pages during an upgrade passed. Signing in
   and writing in the chat at the same time failed.
 - **A test that measures too much lies.** It counted a slow answer as an interruption. Then it counted only failures, and

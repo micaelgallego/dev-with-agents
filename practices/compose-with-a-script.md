@@ -43,7 +43,8 @@ Everything runs with Docker Compose, and **one script** does what has several st
 1. Put the logic that needs a language in a command of your image, such as `init`, and let the script run it with
    `docker run`. The script is only the order of the steps.
 2. Put the configuration files inside the Compose file, in `configs:` with `content:`. So the version is a file and some
-   images, and nothing is missing in the other machine.
+   images, and nothing is missing in the other machine. Compose cannot do it in a container with `read_only: true`: there, put
+   the configuration in a variable, as the entry of the template does.
 3. Give a health check to each service, and start with `--wait`: the script ends when it works, or says what does not.
 4. Leave a place for the changes of who deploys it: a `compose.override.yaml` that no upgrade touches.
 5. Do not let two commands work at the same time: a directory that is created at the beginning is enough as a lock.

@@ -2,7 +2,7 @@
 id: maintenance-branch
 number: "5.3"
 since: 0.1.0
-experience: designed
+experience: started
 options:
   supported: [last, several]
 requires: [releases, checks-instead-of-review]
@@ -48,7 +48,9 @@ the notes need more care, because a patch of an old version is newer than the la
 4. A weekly workflow approves and merges the pull request of the version of that branch. It needs the token of the
    [bot](bot-account.md): what the one of GitHub Actions merges does not start other workflows.
 5. A correction is made first in `main`, and is taken to the branch with `git cherry-pick -x`.
-6. The upgrade test starts from the oldest version that is supported, and from the last one.
+6. Do not merge in `main` a version that does not end in `.0`. While it only has corrections, it proposes the same number as the
+   branch, such as `0.7.1`, and only the branch publishes it.
+7. The upgrade test starts from the oldest version that is supported, and from the last one.
 
 ## How to check it
 
@@ -61,6 +63,8 @@ If you are the only one who deploys it: deploy the default branch.
 
 ## What we learned
 
+- **Both branches proposed the same version.** In a small test service, a correction was in `main` and in `0.1.x`, and each one
+  opened a pull request for `0.1.1`. The one of the branch was published.
 - **The patches also have to enter in the default branch.** If not, the next version would have older dependencies than the
   last patch.
 - **The rule that protects the branch can also prevent its creation.** We saw it reading the rules, before it happened.
