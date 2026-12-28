@@ -24,10 +24,14 @@ jobs:
         run: echo "::warning::The secret BOT_TOKEN is missing."
       - if: env.GH_TOKEN != ''
         run: |
-          pending=$(gh pr list --author app/github-actions --label "autorelease: pending" \
-            --json number,title,headRefOid,baseRefName \
-            --jq '.[] | select(.baseRefName | endswith(".x"))
-              | "\(.number) \(.headRefOid) \(.title | split(" ") | last)"')
+          # Only the newest branch: a patch of an older one would be published as the latest version. `--version-sort`
+          # puts 0.10.x after 0.9.x.
+          branch=$(gh api --paginate "repos/$GH_REPO/branches" --jq '.[].name' \
+            | { grep -E '^[0-9]+\.[0-9]+\.x$' || true; } | sort --version-sort | tail -1)
+          [ -n "$branch" ] || { echo "::notice::There is no branch of patches."; exit; }
+          pending=$(gh pr list --base "$branch" --author app/github-actions --label "autorelease: pending" \
+            --json number,title,headRefOid \
+            --jq '.[] | "\(.number) \(.headRefOid) \(.title | split(" ") | last)"')
           read -r number head version <<< "$pending" || true
           [ -n "$version" ] || { echo "::notice::There is nothing to publish."; exit; }
           # The pull request is of GitHub Actions, so its checks wait for somebody.
