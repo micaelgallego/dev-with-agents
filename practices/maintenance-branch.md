@@ -15,7 +15,8 @@ creates: [.github/workflows/patches.yml]
 # 5.3 Patches of a version while the next one is developed
 
 > [!NOTE]
-> Designed and set up, but no patch has been published with it yet.
+> Tried in a small test service, where it published one patch with the weekly script run by hand. The weekly workflow has not
+> been tried yet with the token of the bot.
 
 ## The problem
 

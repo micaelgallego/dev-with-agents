@@ -68,10 +68,27 @@ Change nothing: neither files, nor branches, nor anything in GitHub.
 ## Update
 
 1. Compare the version of `dev-with-agents.yaml` with yours, and read `CHANGELOG.md` between them.
-2. Tell the user only what affects the practices that they use, and the new ones that could be useful. Say what each change
-   asks for.
-3. Apply what they choose, as in *Set up*. Write what they do not want in `different` or `not-used`, with its reason. Change
-   `version` to your version.
+2. See exactly what changed in the guide. The directory of the guide has no history, so clone the repository in a temporary
+   directory, and compare the two tags, for the practices that the project uses:
+
+   ```bash
+   git clone https://github.com/micaelgallego/dev-with-agents
+   git -C dev-with-agents diff v0.1.0 v0.2.0 -- practices templates
+   ```
+
+   What is in that comparison is a change of the guide. Any other difference between a template and the file of the project is
+   an adaptation of the project, or something from before: do not touch it. If you cannot clone it, say that you only have the
+   changes of `CHANGELOG.md`, and that you cannot separate the rest.
+3. Look at what the project has already done: its default branch in the remote, its tags, its maintenance branches and its open
+   pull requests. A change can be in a patch and not in the default branch.
+4. Tell the user only what affects the practices that they use, and the new ones that could be useful. For each change, say
+   what it asks for, in which files, and what whoever has the project installed will notice. Ask for the reason of what they do
+   not want.
+5. Apply what they choose. Take the change to the file of the project by hand, and keep its adaptations: do not copy the
+   template over it. Each change has its own pull request, and the last one changes `version` to your version.
+6. Write what they do not want: in `not-used` if it is a whole practice, and in `different` if it is a part of one that they
+   use, with the reason and the version in which they saw it. So the next update does not ask again. What does not affect the
+   project, because it does not have that part, is not written.
 
 ## Rules
 
