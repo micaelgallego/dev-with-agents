@@ -149,14 +149,15 @@ upgrade() {
   echo "Now it is $to."
 }
 
+# With every profile: a part that is turned off has also left its data.
 uninstall() {
   if [ "${1:-}" = --data ]; then
     confirm "All the data will be deleted."
-    compose down --volumes --remove-orphans
+    compose --profile '*' down --volumes --remove-orphans
     rm -f "$directory/.env" "$directory/compose.yaml"
     echo "The copies are still in $directory/backups, with their secrets."
   else
-    compose down --remove-orphans
+    compose --profile '*' down --remove-orphans
     echo "The data and the options are still here. To start it again: ./__PROJECT__ start"
   fi
 }

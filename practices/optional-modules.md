@@ -39,11 +39,13 @@ already exist.
 1. Mark its dependencies as optional, with `required: false` in `depends_on`.
 2. Make the entry know if the part is there, and send people to what there is.
 3. Remove its containers when it is turned off. Compose does not do it.
-4. Test the three moments: with it, without it, and with it again.
+4. When everything is deleted, delete also the data of the parts that are turned off: `docker compose --profile '*' down --volumes`.
+5. Test the four moments: with it, without it, with it again, and uninstalling when it is turned off.
 
 ## How to check it
 
 - [ ] Turning it off and on again keeps the data.
+- [ ] Uninstalling with the data, when it is turned off, leaves no volume.
 - [ ] Without it, no page shows an error, and no log repeats that something is missing.
 
 ## When not to use it
@@ -52,6 +54,9 @@ Each optional part doubles what has to be tested. If nobody has asked to leave i
 
 ## What we learned
 
+- **Uninstalling with all the data left the one of a part that was turned off.** Compose only deletes what is active. The
+  conversations of a chat were still on the disk, and the next installation did not start, because it found a database with
+  another password.
 - **A driver or a format cannot always be chosen with a variable.** Compose rejected the options of one kind of logs with the
   other. The installation writes one or the other.
 - **Nobody noticed that the container went on running after turning it off**, until a test looked for it.
