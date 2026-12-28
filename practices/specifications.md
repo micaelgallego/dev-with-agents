@@ -34,8 +34,10 @@ With [OpenSpec](https://github.com/Fission-AI/OpenSpec):
 | `openspec/specs/<capability>/spec.md` | How it behaves today |
 | `openspec/changes/archive/` | The changes that are done, with their date |
 
-A change that needs several pull requests has its own specification, with a `design.md`, besides the ones of its steps. A first
-pull request, of type `docs`, adds it. It stays open, and the last one archives it.
+A large change has one specification, with a `design.md`, and its steps go in
+[one pull request](issue-to-merge.md#one-pull-request-for-each-change-and-not-for-each-step). If it has to be divided, the whole
+change has its own specification, besides the ones of its parts: a first pull request, of type `docs`, adds it, and the last one
+archives it.
 
 ## Options
 

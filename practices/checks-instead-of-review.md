@@ -30,6 +30,9 @@ cannot remove it.
 
 This does not find everything. What it does not find is a known risk, in the [log of decisions](decision-log.md), and not a surprise.
 
+The agent does not wait for the CI at each step: it runs in its machine the tests of what it touches, and the CI runs all of them
+[at the end of the change](issue-to-merge.md#one-pull-request-for-each-change-and-not-for-each-step).
+
 ## Options
 
 **`tests`**: `whole-system` (recommended if it is made of several services), that starts everything with Docker Compose; or

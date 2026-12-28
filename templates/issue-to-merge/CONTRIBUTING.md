@@ -10,9 +10,9 @@ ADAPT: the tools, and how to start it.
    and a link to it: the details are in the repository, and the discussion in the issue. If not, also what is missing.
 2. **Branch**, short, from `main`: `<issue>-<change>`.
 3. **Specification**, if the behaviour changes, in `openspec/changes/<change>/`: why, with facts; what changes and what does not;
-   what was discarded; and how to know that it is finished. A change that needs several pull requests has its own, with a
-   `design.md`: a first pull request of type `docs` adds it, and the last one archives it.
-4. **Test first.** See it fail, and then write the code and the documentation.
+   what was discarded; and how to know that it is finished. A large change also has a `design.md`.
+4. **Test first.** See it fail, and then write the code and the documentation. If there are several steps, one commit for each,
+   that passes the tests of what it touches. All of them go in the same pull request, and what is independent, in another one.
 5. **Pull request.** Its title follows [Conventional Commits](https://www.conventionalcommits.org), because it is the message of
    the commit and the line of the notes. Its description has `Closes #N`. If people have to do something to upgrade, it ends
    with `BREAKING CHANGE: what changes and what to do`.

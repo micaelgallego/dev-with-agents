@@ -55,6 +55,23 @@ them, and nobody reviews them in a pull request.
 
 Before finishing, ask: could a new session, only with this text and its links, do the work and explain why?
 
+### One pull request for each change, and not for each step
+
+The steps of one change need each other. In a pull request for each step, each one waits for the whole CI before the next one
+starts, and the agent writes a step in less time than that.
+
+- **The steps go in one pull request, with a commit for each one**, and one specification, that is archived at the end.
+- **While it is written, the agent runs in its machine the tests of what it touches.** Each commit passes its own ones: if
+  not, a failure at the end is hard to locate.
+- **The whole CI is for the end**, so the branch is pushed when it is complete, or at a milestone. It still decides the merge.
+- **What is independent goes apart**: a fix, something useful by itself, or something that has to be published before. Several
+  of these at the same time are quick, because none waits for another.
+
+With squash merging, the steps become one commit: the reasons have to be in the specification.
+
+Divide it if other people work on the same files, or if the default branch has to be ready to publish at any moment and there
+is no [`maintenance-branch`](maintenance-branch.md) for the fixes. A long branch conflicts with the others.
+
 ## Options
 
 **`merge`**: `squash` (recommended), so the history is a list of changes; or `merge-commit`, if the commits matter.
@@ -92,4 +109,8 @@ A repository of one person with notes or experiments does not need issues. The t
 - **Changing the title starts the checks again**, if the workflow listens to `edited`. The previous run is cancelled, and its
   result looks like a failure.
 - **Auto-merge fails if everything has already passed**, with the message *clean status*. Then merge directly.
-- **A pull request that mixes two things is the one that conflicts.** Several small ones at the same time are quicker.
+- **A pull request that mixes two things is the one that conflicts.** Several small ones at the same time are quicker, if they
+  are independent.
+- **Small pull requests that need each other are slow.** A redesign was divided into one for each step, and each one waited from
+  15 to 20 minutes of CI: most of the time was waiting. Now they go together. It is recent, and what is gained has not been
+  measured.
