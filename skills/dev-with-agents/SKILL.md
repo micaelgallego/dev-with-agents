@@ -63,7 +63,9 @@ Change nothing: neither files, nor branches, nor anything in GitHub.
    | `missing` | It is not done, and it would be useful |
    | `not needed` | *When not to use it* applies |
 
-5. Put first the three that are worth most for this project, with the reason.
+5. If the project has branches of patches, look first if there is more than one `*.x`, and if its weekly workflow or Renovate look
+   at all of them. Say it before anything else: a patch of an old version can be published by itself as the latest one.
+6. Put first the three that are worth most for this project, with the reason.
 
 ## Update
 
