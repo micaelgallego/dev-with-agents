@@ -32,7 +32,7 @@ describes what is not published yet, so people look for options that they do not
 ## Options
 
 **`versions`**: `tag` (recommended), with links to the files of each tag in GitHub, that costs nothing; or `site`, with a
-generated site, if the readers are not used to GitHub.
+generated site, if the readers are not used to GitHub. With a few pages that are read well in GitHub, it is not worth it.
 
 ## How
 
@@ -43,12 +43,34 @@ generated site, if the readers are not used to GitHub.
 5. Write a page of problems, with what people see, where to look and the usual reason. Add a section with what an agent that
    helps the administrator can do, and what it must not do without asking.
 
+### With `versions: site`
+
+An example that works is [queve-nano](https://queve-ai.github.io/queve-nano/), with [Zensical](https://zensical.org) and
+GitHub Pages: its [`zensical.toml`](https://github.com/queve-ai/queve-nano/blob/v0.9.0/zensical.toml) and the job `docs` of its
+[workflow](https://github.com/queve-ai/queve-nano/blob/v0.9.0/.github/workflows/cd.yml#L132).
+
+1. 👤 Before the first version, in the settings of the repository: in *Pages*, choose *GitHub Actions* as the source; and in
+   *Environments*, `github-pages`, allow the default branch to deploy. With a [maintenance branch](maintenance-branch.md),
+   allow it too, or its patches cannot publish the site.
+2. Publish the site in the workflow of the [releases](releases.md), after the images, and not at each merge. So it always
+   explains the last version that can be installed.
+3. Write the links to the code with `main`, and change them for the tag just before building the site. So the page of a
+   version goes on opening its code when the files move.
+4. Check those links against the working copy, with the `remap` of the template
+   [`lychee.toml`](../templates/checks-instead-of-review/lychee.toml).
+5. Write Markdown that is also right in GitHub: relative links and images, and notes as GitHub writes them.
+6. Add a script to see the site while it is written, only in `127.0.0.1` and with its own environment, apart from the one of
+   the tests.
+
+The site only has the last version. The documentation of the others is in their tags.
+
 The tone: short sentences, what to do before why, and tables only for facts. A step that has not been tested says so.
 
 ## How to check it
 
 - [ ] 👤 Somebody who has never seen the project installs it only with the page.
-- [ ] The link of the README goes to the tag of the last version.
+- [ ] The link of the README goes to the tag of the last version, or to the site.
+- [ ] With a site: after a version, its links to the code go to the tag of that version.
 
 ## When not to use it
 
@@ -59,3 +81,5 @@ A library for programmers may only need a reference generated from the code.
 - **Follow the guide as it is written before each version.** More than once, it found something that the tests did not.
 - **"Not tested yet" is information.** It avoids that somebody trusts what nobody has tried.
 - **An example of a search or a command is also code**: it broke when a container changed its name, and a test found it.
+- **A link to `main` fails in the pull request that adds the file**, because it is not there yet, and it does not fail in the
+  one that deletes it. That is why the links to the code are checked against the working copy.

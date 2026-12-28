@@ -12,3 +12,6 @@ exclude = [
 ]
 # CHANGELOG.md is generated, and compares with a tag that does not exist yet.
 exclude_path = ["CHANGELOG.md", ".agents", ".claude"]
+# The links to the code are looked for in this copy: what a pull request adds is not in `main` yet, and what it removes
+# still is. The repository has to be in /repo, as in ci.yml.
+remap = ["^https://github\\.com/__OWNER__/__PROJECT__/(?:blob|tree)/main/([^#]+).* file:///repo/$1"]
