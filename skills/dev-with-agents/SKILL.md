@@ -1,24 +1,24 @@
 ---
-name: sdlc-handbook
-description: Set up, audit or update the development process of a project with the practices of the SDLC handbook - bot account, specifications, CI in place of review, releases, Docker Compose deployment, upgrades and dependency maintenance. Use when the user wants to start a project with these conventions, to compare a project with them, or to move to a newer version of the handbook, or when the project has a file sdlc-handbook.yaml and its process is discussed.
+name: dev-with-agents
+description: Set up, audit or update the development process of a project with the practices of dev-with-agents - bot account, specifications, CI in place of review, releases, Docker Compose deployment, upgrades and dependency maintenance. Use when the user wants to start a project with these conventions, to compare a project with them, or to move to a newer version of the guide, or when the project has a file dev-with-agents.yaml and its process is discussed.
 ---
 
-# Apply the SDLC handbook
+# Apply dev-with-agents
 
-The handbook is two directories above this file: `${CLAUDE_SKILL_DIR}/../..`. Its files are the source. Do not apply a
+The guide is two directories above this file: `${CLAUDE_SKILL_DIR}/../..`. Its files are the source. Do not apply a
 practice from memory.
 
 - `practices/README.md`: the index, in the order in which they are applied.
 - `practices/<id>.md`: each practice. `templates/<id>/`: its files. `templates/README.md`: the marks to fill in.
-- `adoption.md`: the file `sdlc-handbook.yaml`. `CHANGELOG.md`: what changed in each version.
-- `.claude-plugin/plugin.json`: the version of the handbook that you have.
+- `adoption.md`: the file `dev-with-agents.yaml`. `CHANGELOG.md`: what changed in each version.
+- `.claude-plugin/plugin.json`: the version of the guide that you have.
 
 Talk in the language of the user. Write in the repository in the language of the repository.
 
 ## Choose what to do
 
-- The project has no `sdlc-handbook.yaml`, and is new or almost empty: **set up**.
-- It has no `sdlc-handbook.yaml`, and there is code: **audit**, and then set up what the user chooses.
+- The project has no `dev-with-agents.yaml`, and is new or almost empty: **set up**.
+- It has no `dev-with-agents.yaml`, and there is code: **audit**, and then set up what the user chooses.
 - It has it, with an older version than yours: **update**.
 - It has it, with the same version: **audit** against what it says that it uses.
 
@@ -29,7 +29,7 @@ Talk in the language of the user. Write in the repository in the language of the
    the project does not need goes to `not-used` with its reason. The section *When not to use it* decides.
 3. Ask at once everything that the repository does not answer, and that would change the result. For the rest, take the
    recommended option and say so.
-4. After the user says yes, write `sdlc-handbook.yaml`, and apply the practices one by one, in the order of the index. For each:
+4. After the user says yes, write `dev-with-agents.yaml`, and apply the practices one by one, in the order of the index. For each:
    1. Read it whole.
    2. Copy its templates, with the same paths. Do not overwrite a file that exists: join them.
    3. Fill in the marks. An `ADAPT` that you cannot resolve is a question, and not something to invent.
@@ -67,15 +67,15 @@ Change nothing: neither files, nor branches, nor anything in GitHub.
 
 ## Update
 
-1. Compare the version of `sdlc-handbook.yaml` with yours, and read `CHANGELOG.md` between them.
+1. Compare the version of `dev-with-agents.yaml` with yours, and read `CHANGELOG.md` between them.
 2. Tell the user only what affects the practices that they use, and the new ones that could be useful. Say what each change
    asks for.
 3. Apply what they choose, as in *Set up*. Write what they do not want in `different` or `not-used`, with its reason. Change
-   `handbook` to your version.
+   `version` to your version.
 
 ## Rules
 
 - Do not publish, delete, pay or change who has access without a yes of the user to exactly that.
 - Do not say that a practice is applied without saying which of its checks have not been done.
 - If the project already has a convention that works, the convention wins.
-- If a practice is wrong or is not enough, say it, and offer to propose a change in the handbook.
+- If a practice is wrong or is not enough, say it, and offer to propose a change in the guide.
