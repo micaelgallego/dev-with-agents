@@ -8,7 +8,7 @@ They are in the order in which a new project applies them. You can stop after an
 Each one has a number, to name it quickly: the group, and its place in it. A number is never used again for another practice, so
 a new one goes at the end of its group. In the files, use the identifier.
 
-## 1. Begin
+## 1. Project setup
 
 | | Practice | What it is | Experience |
 |---|---|---|---|

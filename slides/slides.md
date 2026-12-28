@@ -21,6 +21,17 @@ in a coherent set of opinionated good practices
 
 ---
 
+# An opinionated guide
+
+A development process, and decisions of technology for web services, in one place.
+
+- **It takes a position**: for each problem, one recommended way, with its reason
+- **It is a common framework**: whoever arrives, a person or an agent, already knows how the project works
+- **It is not all or nothing**: there are optional parts, and you can do something in another way
+- **It is designed for GitHub and OpenSpec**
+
+---
+
 # The agent takes care of most of the ceremony
 
 <div class="cards">
@@ -47,16 +58,6 @@ in a coherent set of opinionated good practices
 </div>
 
 The agent develops the code, but **the process is recorded in the repository**.
-
----
-
-# An opinionated guide
-
-A development process, and decisions of technology for web services, in one place.
-
-- **It takes a position**: for each problem, one recommended way, with its reason
-- **It is a common framework**: whoever arrives, a person or an agent, already knows how the project works
-- **It is not all or nothing**: there are optional parts, and you can do something in another way
 
 ---
 
@@ -90,10 +91,10 @@ Several developers, each one with their agent. It is not covered yet.
 | What to build | Says what is needed, and **decides** | Asks, and gives options |
 | Code, tests, documentation | Reviews and tests the result | Writes them |
 | Pull requests | Reads the ones they want | Merge if the checks pass |
-| A new version | **Says yes** | Rehearses it |
+| A new version | **Asks the agent for it** | Rehearses it and publishes it |
 | Accounts and credentials | **Creates them** | Says which steps |
 
-What to build comes out of a **conversation**, and is then written down.
+The developer asks for it in the **conversation**, and the agent uses GitHub.
 
 ---
 
@@ -101,7 +102,7 @@ What to build comes out of a **conversation**, and is then written down.
 
 | Group | Practices |
 |---|---|
-| **1. Begin** | Bot account, session of the agent, log of decisions |
+| **1. Project setup** | Bot account, session of the agent, log of decisions |
 | **2. Develop** | Issues, specifications, checks, private data, guides, own code |
 | **3. Deploy** | Docker Compose, configuration, containers, development and release, trial and production, optional modules |
 | **4. Publish and operate** | Releases, backups, upgrades, alerts and logs |
@@ -210,8 +211,6 @@ One issue, one specification with its **design**, and one pull request.
 - **The whole CI at the end**: it decides the merge
 - **What is independent goes apart**, and several can go at the same time
 
-> What failed: a pull request for each step. Each one waited from 15 to 20 minutes of CI for the previous one, and most of the time was waiting.
-
 ---
 
 # Specify before coding <span class="n">2.2</span>
@@ -222,57 +221,46 @@ An agent does what it has understood, very fast. A misunderstanding is not seen 
 - Scenarios that can be tested
 - When it is merged, they join the ones of the whole system
 
-> What failed: closing the specification in another pull request. It was forgotten, so now the CI asks for it.
+---
+
+# Automated checks before each merge <span class="n">2.3</span>
+
+The developer does not review each line, so **a change is only merged if all the checks pass**. They look at:
+
+- **What people do**: tests that install it, sign in, use it and upgrade it
+- **What is easily forgotten**: a change without its specification, a broken link, a secret in the code
+
+GitHub blocks the merge if one fails, and the agent **cannot change that rule**.
 
 ---
 
-# Checks that do not depend on a review <span class="n">2.3</span>
+# Private data stays out of the public repository <span class="n">2.4</span>
 
-The developer reviews what matters, and not each line. Something else has to say no, and the agent cannot remove it.
+The agent knows names, addresses and machines, and writes hundreds of texts: some of it can end up in public.
 
-- **One** required check, that sums up all the others
-- Tests of what people do, with the real components
-- Checks of what is easily forgotten
-
-> What failed: the upgrade test asked for pages, and passed. Signing in and writing during the upgrade did not work.
+- **Two repositories**: the product, in the public one, and what is private, in another one
+- **A check with a private list of terms**, before each commit and in the CI
+- **Another check for secrets**, such as passwords and tokens
 
 ---
 
-# Private data, and a guide for each reader <span class="n">2.4</span> <span class="n">2.5</span>
+# A guide for each reader <span class="n">2.5</span>
 
-<div class="cards">
-<div>
-
-**What is private does not reach the public repository**
-
-- Names, machines and deployments, in another one
-- A check with a private list of terms, before each commit and in the CI
-- Another one, for secrets
-
-</div>
-<div>
-
-**A guide for each reader**
-
-- Who uses it, who administers it and who develops it
-- It changes in the same pull request as the code
-- The README links to the one of the last version
-
-</div>
-</div>
+- **Three guides**: for who uses it, for who administers it and for who develops it
+- **They change with the code**, in the same pull request
+- **Each version keeps its own**: the README links to the one of the last version, and not to what is not published yet
 
 ---
 
 # Optional: as little own code as possible <span class="n">2.6</span>
 
-An agent writes code almost for free. Maintaining it is not free.
+An agent writes code almost for free, but somebody has to maintain it.
 
-| Feature | Code | Tests | Without it |
-|---|---|---|---|
-| Alerts | 0 | 40 | You know that something has failed when people complain |
-| Batches | 935 | 355 | Each person writes a program that sends their requests |
+- **Before writing it**, look for a component that already does it
+- **For each feature**, write down how much code it needs, and what would be lost without it
+- **The developer decides** if it is worth it
 
-**It depends a lot on the project**: with less code there can also be fewer features. The table helps the developer to decide.
+**It depends a lot on the project**: with less code there can also be fewer features.
 
 ---
 
@@ -316,9 +304,7 @@ Under the hood, everything is **Docker Compose**. A script joins its commands wi
 - Each merge publishes a development image
 - A pull request is always open with the next version and its notes
 - The title of each pull request gives the number: `feat`, `fix`
-- The agent rehearses the version, and **the developer says yes**
-
-> What failed: a version every few hours. It tired the developer, who had to approve them.
+- **The developer asks the agent for the version**, that rehearses it and publishes it
 
 ---
 
@@ -345,15 +331,13 @@ People go on using it: without an interruption, or with the shortest one.
 
 # Automatic dependency updates <span class="n">5.1</span> <span class="n">5.2</span>
 
-| Lane | What | Who |
+The project uses libraries, images and services of others. When one has a new version, a bot opens a pull request. **Who accepts it depends on the risk:**
+
+| Risk | Example | Who accepts it |
 |---|---|---|
-| Automatic | Patches, and libraries | Only the checks |
-| Agent | New versions of the services, and what the checks reject | The agent |
-| Developer | Databases, and what cannot be tested | The developer |
-
-With no session open, an agent with a small model reads the notes at night.
-
-> It saw that a new version of Python had not reached the published image. The CI was green.
+| **Low** | A patch of a library | Nobody: it is merged if the checks pass |
+| **Medium** | A new version of a service | The agent, after reading its notes, also at night |
+| **High** | A major version of the database | The developer |
 
 ---
 
@@ -361,9 +345,9 @@ With no session open, an agent with a small model reads the notes at night.
 
 Written down and accepted, not discovered:
 
-- Nobody reads everything that is merged by itself
+- Nobody reads what is merged by itself
 - The notes of a dependency are written by strangers, and an agent reads them
-- What is not tested does not fail: it waits
+- The checks only find what they test
 
 As experience grows, some limits are relaxed. Each one is a decision, with its date.
 
