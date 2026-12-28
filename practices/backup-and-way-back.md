@@ -1,5 +1,6 @@
 ---
 id: backup-and-way-back
+number: "4.2"
 since: 0.1.0
 experience: used
 options:
@@ -12,7 +13,7 @@ ask:
 creates: [the commands backup and restore]
 ---
 
-# A copy before each upgrade, and a way back
+# 4.2 A copy before each upgrade, and a way back
 
 ## The problem
 

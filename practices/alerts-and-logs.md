@@ -1,5 +1,6 @@
 ---
 id: alerts-and-logs
+number: "4.4"
 since: 0.1.0
 experience: used
 options:
@@ -13,7 +14,7 @@ ask:
 creates: [rules of the alerts, probes, a limit in the logs]
 ---
 
-# Know that something fails before people say it
+# 4.4 Know that something fails before people say it
 
 ## The problem
 

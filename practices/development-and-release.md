@@ -1,5 +1,6 @@
 ---
 id: development-and-release
+number: "3.4"
 since: 0.1.0
 experience: used
 options:
@@ -11,7 +12,7 @@ ask:
 creates: [compose.yaml, compose.release.yaml, a test that compares them]
 ---
 
-# One Compose file to develop, and another one to publish
+# 3.4 One Compose file to develop, and another one to publish
 
 ## The problem
 

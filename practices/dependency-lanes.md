@@ -1,5 +1,6 @@
 ---
 id: dependency-lanes
+number: "5.1"
 since: 0.1.0
 experience: started
 options:
@@ -14,7 +15,7 @@ ask:
 creates: [.github/renovate.json, .github/workflows/renovate.yml, docs/development/dependencies.md]
 ---
 
-# New versions of the dependencies, in lanes
+# 5.1 New versions of the dependencies, in lanes
 
 ## The problem
 

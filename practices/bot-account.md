@@ -1,5 +1,6 @@
 ---
 id: bot-account
+number: "1.1"
 since: 0.1.0
 experience: used
 options:
@@ -13,7 +14,7 @@ ask:
 creates: []
 ---
 
-# An account for the agent
+# 1.1 An account for the agent
 
 ## The problem
 

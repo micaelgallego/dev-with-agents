@@ -1,5 +1,6 @@
 ---
 id: agent-session
+number: "1.2"
 since: 0.1.0
 experience: used
 options:
@@ -14,7 +15,7 @@ ask:
 creates: [AGENTS.md, CLAUDE.md, docs/development/process.md]
 ---
 
-# A session of the agent, and a person that decides
+# 1.2 A session of the agent, and a person that decides
 
 ## The problem
 

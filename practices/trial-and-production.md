@@ -1,5 +1,6 @@
 ---
 id: trial-and-production
+number: "3.5"
 since: 0.1.0
 experience: started
 options:
@@ -12,7 +13,7 @@ ask:
 creates: [the option DEPLOYMENT, example data]
 ---
 
-# A trial and a production deployment
+# 3.5 A trial and a production deployment
 
 > [!NOTE]
 > The trial is used and tested. A production deployment with a public name and a real identity provider has not been tested yet

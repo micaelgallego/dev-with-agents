@@ -1,5 +1,6 @@
 ---
 id: releases
+number: "4.1"
 since: 0.1.0
 experience: used
 options:
@@ -13,7 +14,7 @@ ask:
 creates: [.github/workflows/cd.yml, release-please-config.json, .release-please-manifest.json, docs/development/releases.md]
 ---
 
-# Publish versions
+# 4.1 Publish versions
 
 ## The problem
 

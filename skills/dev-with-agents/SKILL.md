@@ -52,7 +52,7 @@ Change nothing: neither files, nor branches, nor anything in GitHub.
    not cover everything.
 3. Do not run a check that needs a push, a pull request or a deployment. Look for proof that it already happened, such as a run
    of the CI, and say which one. If there is none, write *not verified*, and who can do it.
-4. Answer with a table: the practice, its state, the evidence, and what it would give. Say what you have seen, and what only a
+4. Answer with a table: the practice with its number, its state, the evidence, and what it would give. Say what you have seen, and what only a
    document says. The states are:
 
    | State | When |

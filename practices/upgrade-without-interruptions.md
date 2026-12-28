@@ -1,5 +1,6 @@
 ---
 id: upgrade-without-interruptions
+number: "4.3"
 since: 0.1.0
 experience: used
 options:
@@ -12,7 +13,7 @@ ask:
 creates: [the function replace of the script, an upgrade test with people]
 ---
 
-# Upgrade without interruptions, on one machine
+# 4.3 Upgrade without interruptions, on one machine
 
 ## The problem
 
