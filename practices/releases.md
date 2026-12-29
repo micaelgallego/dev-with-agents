@@ -43,6 +43,8 @@ a new version every hour.
 2. Write the workflow: at each push to the default branch, publish `edge`, and update the pull request of the version. When
    that is merged, build the images with the number, and `latest`. If the documentation is a
    [site](documentation-by-reader.md), publish it after them.
+   The first version is `0.1.0`, because the template says it in `initial-version`: without it, `release-please` proposes
+   `1.0.0`. A project that has already published a version does not need it.
 3. Fix in the code which files have the version inside, and let the tool change them.
 4. The checks of that pull request wait for an approval, because GitHub Actions opens it. Approve them only when it is going
    to be published: it changes at each merge.

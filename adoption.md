@@ -33,7 +33,9 @@ The identifiers and the options are at the top of each practice. A practice can 
 
 1. Read the [changes](CHANGELOG.md) between your version and the new one. Each one names its practice.
 2. Look only at the practices that you use, and at the new ones.
-3. Apply what you want, write the decisions in the file, and change `version`. Not applying something is also a decision:
-   it goes in `different` or in `not-used`.
+3. See what changed in their files with `git diff v0.1.0 v0.2.0 -- practices templates`, in a clone of this repository. The
+   other differences with your files are yours.
+4. Apply what you want, write the decisions in the file, and change `version`. Not applying something is also a decision: a
+   whole practice goes in `not-used`, and a part of one that you use, in `different`. What does not affect you is not written.
 
 An identifier is never used again for something else. If a practice disappears, the changes say what replaces it.
