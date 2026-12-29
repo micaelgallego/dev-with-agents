@@ -8,7 +8,7 @@ version: 0.1.0
 
 practices:
   bot-account:
-    token: fine-grained
+    identity: app
     merge: automatic
   specifications:
     tool: openspec

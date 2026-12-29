@@ -44,7 +44,7 @@ to do something:
 **`tool`**: `renovate` (recommended), because it also finds versions inside scripts, code and commands, with rules of your own;
 or `dependabot`, if everything is in the usual files.
 
-**`runs`**: `own-actions` (recommended), in your GitHub Actions with the token of the bot; or `hosted-app`, easier, that gives
+**`runs`**: `own-actions` (recommended), in your GitHub Actions with the identity of the bot; or `hosted-app`, easier, that gives
 write access to a third party.
 
 **`patches`**: `without-review` (recommended with good tests), or `reviewed`.
@@ -61,7 +61,7 @@ write access to a third party.
    It only looks at the files that Git already has.
 
 3. Write the lanes in its configuration. The last rule that matches wins, so the exceptions go at the end.
-4. 👤 Create the token of the bot, and save it as a secret. Turn on *Dependabot alerts*, which says which versions have
+4. 👤 Give the [bot](bot-account.md) the permissions that Renovate needs, and save its key as a secret. Turn on *Dependabot alerts*, which says which versions have
    vulnerabilities.
 5. Start it by hand the first time, and look at each pull request with the person.
 

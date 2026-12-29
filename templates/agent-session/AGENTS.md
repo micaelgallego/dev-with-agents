@@ -19,6 +19,8 @@ The requirements are in [docs/development/requirements.md](docs/development/requ
 - Write for who has not read your conversation with the maintainer. The reasons, the measures and what was discarded go in the
   specification, and the issue links to it. Without a specification, the issue is understood by itself.
 - One pull request for each change, with a commit for each step. What is independent goes in another one.
+- Commits and pull requests without `Generated with`, `Co-Authored-By` or the address of the session: their author already says
+  that it is a bot.
 - While you write, run the tests of what you touch. The CI runs all of them at the end, and decides the merge.
 - Use the documentation of the pinned version of each component, not memory.
 - Pin versions: images by digest, GitHub Actions by commit.

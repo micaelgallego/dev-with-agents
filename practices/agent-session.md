@@ -51,6 +51,7 @@ starts from what is written.
 ## How
 
 1. 👤 Prepare the machine: Git, Docker, the tools of the project and the session of the [bot](bot-account.md) in GitHub.
+   With several projects, one session is responsible for each repository, and the others ask it with a message.
 2. Write `AGENTS.md` at the root: what the project is, the rules that are never broken, how to work and where each thing is.
    Less than a page. `CLAUDE.md` can only say `@AGENTS.md`.
 3. Write `docs/development/process.md`: how the project is developed and what the person decides. It is for whoever arrives

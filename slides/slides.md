@@ -119,7 +119,7 @@ Each practice has its number, such as <span class="n">2.1</span>
 
 **It is known**
 
-Its name says that it is a bot, and its profile, who is responsible.
+A GitHub App. Its name says what it is, and who is responsible.
 
 </div>
 <div>
@@ -127,6 +127,13 @@ Its name says that it is a bot, and its profile, who is responsible.
 **It has limits**
 
 It can write, and cannot change the rules, the secrets or who has access.
+
+</div>
+<div>
+
+**It does little**
+
+A few pull requests a day. GitHub can suspend an account for too much automatic activity.
 
 </div>
 </div>
@@ -376,7 +383,7 @@ It asks, proposes **few** practices, applies them, and gives you the list of wha
 ```yaml
 version: 0.1.0
 practices:
-  bot-account: { token: fine-grained, merge: automatic }
+  bot-account: { identity: app, merge: automatic }
 not-used:
   maintenance-branch: Only the last version is supported.
 ```

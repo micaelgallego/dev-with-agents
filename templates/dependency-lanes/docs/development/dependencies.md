@@ -12,4 +12,4 @@ who has to do something.
 ADAPT: what has to change together, and what no tool detects. A patch of a database merges itself, and stops it for some
 seconds in the next upgrade.
 
-It uses the token of the bot, in the secret `BOT_TOKEN`. When it expires, the workflow fails.
+It uses the GitHub App of the agent: the variable `APP_CLIENT_ID` and the secret `APP_PRIVATE_KEY`.
