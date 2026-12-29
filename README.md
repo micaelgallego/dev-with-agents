@@ -65,6 +65,8 @@ The guide has versions, such as 0.1.0, and each one has its tag and its [changes
 
 Before 1.0.0, a minor version can also ask for changes. It says so.
 
+Each change names its practice and its files, and says what a project that already uses it has to do, and who can ignore it.
+
 ## Contribute
 
 What your project has learned is what is missing here: a practice that failed, another option, a case where it is not worth it.
