@@ -105,8 +105,8 @@ A repository of one person with notes or experiments does not need issues. The t
 ## What we learned
 
 - **The reasons of a redesign were only in the conversation.** Its issue said what, and not why. We wrote them in the issue, and it
-  was not their place either: who has the repository does not see it. Now they are in a specification, and
-  [the issue](https://github.com/queve-ai/queve-nano/issues/218) links to it.
+  was not their place either: who has the repository does not see it. Now they are in a specification, and the issue links
+  to it.
 - **Changing the title starts the checks again**, if the workflow listens to `edited`. The previous run is cancelled, and its
   result looks like a failure.
 - **Auto-merge fails if everything has already passed**, with the message *clean status*. Then merge directly.
