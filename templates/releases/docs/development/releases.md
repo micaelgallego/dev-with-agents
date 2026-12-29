@@ -15,4 +15,8 @@ Before merging it:
 
 After it, download the script from the release as anybody would do, and look at `./__PROJECT__ status`.
 
+After a version that ends in `.0`, write the name of its new branch, such as `0.8.x`, in place of the old one, in
+`baseBranchPatterns` of `.github/renovate.json`. Do not merge anymore the pull request of a version in an old branch: it would
+be published as the latest one. ADAPT: remove this paragraph without the practice maintenance-branch.
+
 The number is in the script and in the README, where `x-release-please-version` marks it, and in the Compose file inside the image.
