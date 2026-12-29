@@ -15,14 +15,26 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     env:
-      # Of the bot. What the one of GitHub Actions merges does not start other workflows.
-      GH_TOKEN: ${{ secrets.BOT_TOKEN }}
+      READY: ${{ vars.APP_CLIENT_ID != '' && secrets.APP_PRIVATE_KEY != '' }}
       GH_REPO: ${{ github.repository }}
     steps:
-      - name: Without its token it does nothing
-        if: env.GH_TOKEN == ''
-        run: echo "::warning::The secret BOT_TOKEN is missing."
-      - if: env.GH_TOKEN != ''
+      - name: Without the GitHub App it does nothing
+        if: env.READY != 'true'
+        run: echo "::warning::The variable APP_CLIENT_ID or the secret APP_PRIVATE_KEY is missing."
+      # What the token of GitHub Actions merges does not start other workflows.
+      # ADAPT: with a machine account, remove this step, and use the secret with its token here and in READY.
+      - id: app
+        if: env.READY == 'true'
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        with:
+          client-id: ${{ vars.APP_CLIENT_ID }}
+          private-key: ${{ secrets.APP_PRIVATE_KEY }}
+          permission-actions: write
+          permission-contents: write
+          permission-pull-requests: write
+      - if: env.READY == 'true'
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
         run: |
           # Only the newest branch: a patch of an older one would be published as the latest version. `--version-sort`
           # puts 0.10.x after 0.9.x.

@@ -18,13 +18,22 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
-      # Of the bot. With the one of GitHub Actions, the pull requests would have no checks.
-      RENOVATE_TOKEN: ${{ secrets.BOT_TOKEN }}
+      READY: ${{ vars.APP_CLIENT_ID != '' && secrets.APP_PRIVATE_KEY != '' }}
     steps:
-      - name: Without its token it does nothing
-        if: env.RENOVATE_TOKEN == ''
-        run: echo "::warning::The secret BOT_TOKEN is missing."
-      - if: env.RENOVATE_TOKEN != ''
+      - name: Without the GitHub App it does nothing
+        if: env.READY != 'true'
+        run: echo "::warning::The variable APP_CLIENT_ID or the secret APP_PRIVATE_KEY is missing."
+      # With the token of GitHub Actions, the checks of the pull requests would wait for somebody.
+      # ADAPT: with a machine account, remove this step, and use the secret with its token here and in READY.
+      - id: app
+        if: env.READY == 'true'
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        with:
+          client-id: ${{ vars.APP_CLIENT_ID }}
+          private-key: ${{ secrets.APP_PRIVATE_KEY }}
+      - if: env.READY == 'true'
+        env:
+          RENOVATE_TOKEN: ${{ steps.app.outputs.token }}
         run: >-
           docker run --rm
           --env RENOVATE_TOKEN
